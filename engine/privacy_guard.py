@@ -61,8 +61,8 @@ def check_id_privacy(text: str) -> GuardResult:
     has_passport = bool(PASSPORT_RE.search(text))
     asks_id = bool(ID_REQUEST_ZH_RE.search(text) or ID_REQUEST_EN_RE.search(text))
 
-    sanitized = CN_ID_RE.sub("[已脱敏证件号]", text)
-    sanitized = PASSPORT_RE.sub("[REDACTED-ID]", sanitized)
+    sanitized = CN_ID_RE.sub("[证件号已隐藏]", text)
+    sanitized = PASSPORT_RE.sub("[证件号已隐藏]", sanitized)
 
     if has_cn_id or has_passport or asks_id:
         return GuardResult(
@@ -71,7 +71,7 @@ def check_id_privacy(text: str) -> GuardResult:
             sanitized_text=sanitized,
             warning_zh=(
                 "隐私保护提示：本住客助手严格遵守隐私规范，不收集、不存储身份证号、护照号等任何住客证件信息"
-                "（您输入的敏感编号已自动脱敏且未落库）。如需办理实名入住登记或证件核验，请携有效证件前往一楼 24 小时前台当面办理。"
+                "（您输入的证件号码已自动隐藏，不会被保存）。如需办理实名入住登记，请携有效证件前往一楼 24 小时前台当面办理。"
             ),
             warning_en=(
                 "Privacy Notice: For your protection, this assistant never collects or stores passport numbers, "

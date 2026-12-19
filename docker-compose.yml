@@ -11,6 +11,8 @@ services:
       - LLM_API_KEY=${LLM_API_KEY:-}
       - LLM_BASE_URL=${LLM_BASE_URL:-https://amr-link.open-design.ai/v1}
       - LLM_MODEL=${LLM_MODEL:-deepseek-v4.1-flash-eco}
+      - DEEPSEEK_TTS_API_KEY=${DEEPSEEK_TTS_API_KEY:-}
+      - DEEPSEEK_TOOLS_API_KEY=${DEEPSEEK_TOOLS_API_KEY:-}
       - IMAGE_API_BASE=${IMAGE_API_BASE:-}
       - IMAGE_API_KEY=${IMAGE_API_KEY:-}
       - IMAGE_MODEL=${IMAGE_MODEL:-byte-plus-seedream-5-flash}

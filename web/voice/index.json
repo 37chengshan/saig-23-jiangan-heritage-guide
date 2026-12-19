@@ -1,0 +1,742 @@
+[
+  {
+    "id": "os_bagong_history",
+    "lang": "zh",
+    "building": "bagong_house",
+    "text": "巴公房子始建于1901年，正式建成于1910年（清宣统二年），由俄国茶商、阜昌茶砖厂老板 J.K.巴诺夫（J.K. Panoff，汉口俗称“巴公”）出资兴建。它是汉口第一座多层高端公寓建筑，见证了近代汉口“东方茶港”与中俄“万里茶道”的贸易历史；新中国成立后长期作为民居使用，近年经整体腾退与保护性修缮，于2024年12月以“武汉风貌巴公邸酒店”对外开放。",
+    "citations": [
+      {
+        "title": "《武汉市优秀历史建筑保护图录》与武汉市人民政府公开资料",
+        "org": "武汉市人民政府 / 武汉市自然资源和规划局",
+        "ref": "wuhan.gov.cn 巴公房子历史沿革公开档案",
+        "verified_type": "official"
+      },
+      {
+        "title": "湖北省文物保护单位名录及“万里茶道”申遗专题资料",
+        "org": "湖北省人民政府 / 湖北省文旅厅",
+        "ref": "hubei.gov.cn 2021年湖北省文物保护单位公告",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_bagong_history-zh-b1a4c1104d82.mp3",
+    "seconds": 31.68
+  },
+  {
+    "id": "os_bagong_arch",
+    "lang": "zh",
+    "building": "bagong_house",
+    "text": "巴公房子坐落于鄱阳街、洞庭街、兰陵路与黎黄陂路交会处，占地近5000平方米，为砖木/砖混结构。其平面呈独特的锐角三角形，三面围合出大型三角形内院，沿街分为面积较大的“大巴公”（近兰陵路）和“小巴公”（近黎黄陂路），锐角端头设尖顶穹顶塔楼。外立面为标志性清水红砖墙（修缮时逐一甄别修复约56万块老红砖），融合廊檐、拱券与西方古典复兴式立柱。关于最初设计者，公开史料记载主要有俄罗斯工程师设计及景明洋行参与设计两种说法；近代保护性修缮由中信建筑设计研究总院按“修旧如旧、最小干预”原则主持。",
+    "citations": [
+      {
+        "title": "巴公房子保护修缮工程公开技术报道",
+        "org": "武汉市人民政府 / 中信建筑设计研究总院",
+        "ref": "wuhan.gov.cn & design.citic 修缮专题",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_bagong_arch-zh-76a2e9bf2f63.mp3",
+    "seconds": 47.68
+  },
+  {
+    "id": "os_bagong_protection",
+    "lang": "zh",
+    "building": "bagong_house",
+    "text": "巴公房子位于武汉市江岸区鄱阳街、洞庭街、兰陵路与黎黄陂路交会处（酒店地址为洞庭街73号）。保护认定方面：它被列为武汉市一级优秀历史建筑；2019年作为“中俄万里茶道”重要遗产点被国家文物局列入《中国世界文化遗产预备名单》；2021年12月9日经湖北省人民政府批准列为湖北省文物保护单位。",
+    "citations": [
+      {
+        "title": "湖北省人民政府关于公布第八批湖北省文物保护单位的通知",
+        "org": "湖北省人民政府",
+        "ref": "2021年12月9日公告",
+        "verified_type": "official"
+      },
+      {
+        "title": "《中国世界文化遗产预备名单》（万里茶道）",
+        "org": "国家文物局",
+        "ref": "2019年更新名录",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_bagong_protection-zh-35091e13810e.mp3",
+    "seconds": 26.24
+  },
+  {
+    "id": "os_song_history",
+    "lang": "zh",
+    "building": "song_qingling",
+    "text": "宋庆龄汉口旧居位于武汉市江岸区沿江大道与黎黄陂路交汇处（黎黄陂路1号）。该建筑原为1896年设立的华俄道胜银行汉口分行大楼；1927年武汉国民政府时期，大楼曾作为国民政府财政部所在地，宋庆龄在此居住并工作约7个月，积极参与革命与妇女解放等活动。该建筑作为“汉口近代建筑群”组成部分属全国重点文物保护单位，同时为武汉市优秀历史建筑，现已辟为宋庆龄汉口旧居纪念馆。",
+    "citations": [
+      {
+        "title": "宋庆龄汉口旧居纪念馆及汉口近代建筑群公开介绍",
+        "org": "武汉市文化和旅游局 / 央广网公开报道",
+        "ref": "武汉市文物保护单位名录（汉口近代建筑群）",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_song_history-zh-8e8982ba93b6.mp3",
+    "seconds": 34.84
+  },
+  {
+    "id": "os_aug7_history",
+    "lang": "zh",
+    "building": "august_7",
+    "text": "八七会议会址位于武汉市江岸区鄱阳街139号（原汉口英租界怡和新房）。1927年8月7日，中共中央在此召开紧急会议（史称“八七会议”），会议纠正了陈独秀的右倾错误，确定了土地革命和武装反抗国民党反动派的总方针，毛泽东在会上提出“枪杆子里出政权”的著名论断。该会址于1982年被国务院公布为第二批全国重点文物保护单位。",
+    "citations": [
+      {
+        "title": "国务院关于公布第二批全国重点文物保护单位的通知",
+        "org": "中华人民共和国国务院 / 武汉市人民政府",
+        "ref": "1982年第二批全国重点文物保护单位名录",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_aug7_history-zh-409b429d2a8f.mp3",
+    "seconds": 30.12
+  },
+  {
+    "id": "os_zhan_history",
+    "lang": "zh",
+    "building": "zhan_tianyou",
+    "text": "詹天佑故居位于武汉市江岸区洞庭街65号，是一座保存完好的近代西式砖木结构住宅，现已辟为詹天佑故居博物馆。中国近代铁路工程专家詹天佑在主持修建京张铁路之后，于1912年南下汉口担任汉粤川铁路会办及督办期间居住于此。该故居于2001年被国务院公布为第五批全国重点文物保护单位。",
+    "citations": [
+      {
+        "title": "国务院关于公布第五批全国重点文物保护单位的通知",
+        "org": "中华人民共和国国务院 / 武汉市人民政府",
+        "ref": "2001年第五批全国重点文物保护单位名录",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_zhan_history-zh-5a92c442e560.mp3",
+    "seconds": 27.12
+  },
+  {
+    "id": "os_pinghe_history",
+    "lang": "zh",
+    "building": "pinghe_packing",
+    "text": "平和打包厂旧址位于武汉市江岸区青岛路10号（青岛路、洞庭街、鄱阳街合围处），建于1905年（清光绪三十一年），由英商平和洋行创办，是汉口最早、现存最完整的近代大型机械打包厂与工业建筑群。其大跨度钢梁、早期钢筋混凝土楼板和消防喷淋系统在近代工业建筑史上具有重要价值，现为武汉市文物保护单位及市级一级工业遗产。近年经文物保护性修缮，已活化为集文创办公、展览与商业于一体的复合文化空间。",
+    "citations": [
+      {
+        "title": "武汉市文物保护单位名录与武汉市工业遗产保护清单",
+        "org": "武汉市文化和旅游局 / 中国文明网公开资料",
+        "ref": "武汉市一级工业遗产档案（青岛路10号）",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_pinghe_history-zh-918d00db3c01.mp3",
+    "seconds": 37.64
+  },
+  {
+    "id": "os_n4a_history",
+    "lang": "zh",
+    "building": "new_fourth_army",
+    "text": "汉口新四军军部旧址位于武汉市江岸区胜利街332—352号（原汉口日租界大和街）。1937年12月25日，新四军军长叶挺、副军长项英在此召开会议，宣告新四军军部正式成立，这里是新四军成立后的第一个军部所在地。2013年被国务院公布为第七批全国重点文物保护单位，现建有汉口新四军军部旧址纪念馆。",
+    "citations": [
+      {
+        "title": "国务院关于核定并公布第七批全国重点文物保护单位的通知",
+        "org": "中华人民共和国国务院 / 武汉历史文化风貌保护网",
+        "ref": "2013年第七批全国重点文物保护单位名录",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_n4a_history-zh-0db4235e0094.mp3",
+    "seconds": 28.92
+  },
+  {
+    "id": "os_cpc_history",
+    "lang": "zh",
+    "building": "cpc_central",
+    "text": "武汉中共中央机关旧址位于武汉市江岸区胜利街163—171号（大革命时期为原汉口俄租界四民街）。建筑始建于清末民初（20世纪初期），1927年中共中央机关曾在此办公。该旧址已被列为全国重点文物保护单位（第七批），现建有武汉中共中央机关旧址纪念馆面向公众开放。",
+    "citations": [
+      {
+        "title": "武汉中共中央机关旧址纪念馆官方档案",
+        "org": "武汉市人民政府 / 武汉历史文化风貌保护网",
+        "ref": "wuhan.gov.cn & heritagewuhan.cn",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_cpc_history-zh-ee8512fddea4.mp3",
+    "seconds": 24.6
+  },
+  {
+    "id": "os_hsbc_history",
+    "lang": "zh",
+    "building": "hsbc_hankou",
+    "text": "汉口汇丰银行大楼位于武汉市江岸区沿江大道143—144号（与青岛路交汇处）。现存大楼于1913年拆除旧楼重建，至1920年竣工，是沿江大道近代西洋金融建筑群的代表作之一。该大楼作为“汉口近代建筑群”子项被国务院公布为第六批全国重点文物保护单位。",
+    "citations": [
+      {
+        "title": "第六批全国重点文物保护单位“汉口近代建筑群”名录",
+        "org": "国家文物局 / 武汉地方志办公室",
+        "ref": "《汉口租界志》及第六批国保名录",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_hsbc_history-zh-049640647c62.mp3",
+    "seconds": 24.48
+  },
+  {
+    "id": "os_orthodox_history",
+    "lang": "zh",
+    "building": "orthodox_church",
+    "text": "汉口东正教堂（原阿列克桑德涅夫堂）位于武汉市江岸区鄱阳街38号（鄱阳街与天津路交界处）。该教堂始建于1885年（最初为砖木结构落成），后于1892—1895年间进行了改建与扩建，是近代中俄茶商社区在汉口留下的重要宗教建筑遗存，现为湖北省文物保护单位及武汉市优秀历史建筑。",
+    "citations": [
+      {
+        "title": "湖北省文物保护单位与武汉市优秀历史建筑档案",
+        "org": "湖北省文物局 / 武汉市文化和旅游局",
+        "ref": "鄱阳街38号东正教堂文保档案",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_orthodox_history-zh-ad489ecbfd40.mp3",
+    "seconds": 26.12
+  },
+  {
+    "id": "os_ymca_history",
+    "lang": "zh",
+    "building": "us_navy_ymca",
+    "text": "汉口美国海军青年会旧址位于武汉市江岸区黎黄陂路10号（原汉口俄租界夷玛街），于1913年开工建造、1913—1914年间落成。该建筑现为湖北省文物保护单位，同时也是武汉市第一批优秀历史建筑（一级保护）。",
+    "citations": [
+      {
+        "title": "武汉市第一批优秀历史建筑名录与湖北省文物保护单位名录",
+        "org": "武汉市人民政府 / 湖北省人民政府",
+        "ref": "黎黄陂路10号一级优秀历史建筑档案",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_ymca_history-zh-54b767949f3a.mp3",
+    "seconds": 18.6
+  },
+  {
+    "id": "os_lihuangpi_overview",
+    "lang": "zh",
+    "building": "lihuangpi_road",
+    "text": "黎黄陂路位于武汉市江岸区，全长604米，东南起于沿江大道，西北止于中山大道。道路辟筑于1900年（原属汉口俄租界），1946年正式命名为黎黄陂路。街区两侧保存了数十处近代欧式建筑；1997年江岸区人民政府将其开辟为“黎黄陂路街头博物馆”，2023年获评第二批国家级旅游休闲街区。",
+    "citations": [
+      {
+        "title": "第二批国家级旅游休闲街区名单及《汉口租界志》",
+        "org": "文化和旅游部 / 武汉地方志办公室",
+        "ref": "2023年国家级旅游休闲街区公告",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_lihuangpi_overview-zh-9b5c3dc7d82a.mp3",
+    "seconds": 28.6
+  },
+  {
+    "id": "os_xiananfang_overview",
+    "lang": "zh",
+    "building": "xiananfang",
+    "text": "咸安坊位于武汉市江岸区鄱阳街与南京路、青岛路之间，建于20世纪10年代至30年代，是汉口早期高级里份住宅群的典型代表。建筑融合中西里份院落格局，现为武汉市优秀历史建筑，经保护性更新后成为体验老汉口里份文化的活化街区。",
+    "citations": [
+      {
+        "title": "武汉市优秀历史建筑与里份保护名录",
+        "org": "武汉历史文化风貌保护网 / 武汉市自然资源和规划局",
+        "ref": "heritagewuhan.cn 咸安坊档案",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_xiananfang_overview-zh-bed7b47458ef.mp3",
+    "seconds": 21.96
+  },
+  {
+    "id": "os_bagong_history",
+    "lang": "en",
+    "building": "bagong_house",
+    "text": "Bagong House began construction in 1901 and was completed in 1910. Commissioned by Russian tea merchant J.K. Panoff (nicknamed 'Bagong' locally, owner of the Fuchang Brick Tea Factory), it was Hankou's first multi-story upscale apartment building and a landmark witness to the China–Russia 'Wanli Tea Road' tea trade. After decades of residential use, it underwent careful heritage restoration and reopened in December 2024 as Hotel Panoff.",
+    "citations": [
+      {
+        "title": "《武汉市优秀历史建筑保护图录》与武汉市人民政府公开资料",
+        "org": "武汉市人民政府 / 武汉市自然资源和规划局",
+        "ref": "wuhan.gov.cn 巴公房子历史沿革公开档案",
+        "verified_type": "official"
+      },
+      {
+        "title": "湖北省文物保护单位名录及“万里茶道”申遗专题资料",
+        "org": "湖北省人民政府 / 湖北省文旅厅",
+        "ref": "hubei.gov.cn 2021年湖北省文物保护单位公告",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_bagong_history-en-560ba3da3b82.mp3",
+    "seconds": 28.6
+  },
+  {
+    "id": "os_bagong_arch",
+    "lang": "en",
+    "building": "bagong_house",
+    "text": "Occupying nearly 5,000 square meters at the junction of Poyang, Dongting, Lanling, and Lihuangpi roads, Bagong House features an iconic acute-triangular footprint enclosing a spacious inner courtyard. It is divided into the larger 'Great Bagong' (toward Lanling Road) and 'Little Bagong' (toward Lihuangpi Road), topped with a pointed turret at the corner. Its fair-faced red brick facade—roughly 560,000 historic bricks were individually inspected and restored—blends European neoclassical columns, arches, and balconies. Historical records cite either a Russian engineer or the Hankou firm Hemmings & Berkley (Jingming Yanghang) for the original design, while modern restoration followed minimal-intervention principles led by CITIC General Institute of Architectural Design.",
+    "citations": [
+      {
+        "title": "巴公房子保护修缮工程公开技术报道",
+        "org": "武汉市人民政府 / 中信建筑设计研究总院",
+        "ref": "wuhan.gov.cn & design.citic 修缮专题",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_bagong_arch-en-78dd1d3776b2.mp3",
+    "seconds": 50.48
+  },
+  {
+    "id": "os_bagong_protection",
+    "lang": "en",
+    "building": "bagong_house",
+    "text": "Bagong House stands at the intersection of Poyang Street, Dongting Street, Lanling Road, and Lihuangpi Road in Jiang'an District, Wuhan (hotel address: No. 73 Dongting Street). It is designated a Wuhan Class-I Excellent Historic Building, was placed on China's World Heritage Tentative List in 2019 as part of the 'Wanli Tea Road' serial nomination by the National Cultural Heritage Administration, and was approved as a Hubei Provincial Cultural Heritage Site on December 9, 2021.",
+    "citations": [
+      {
+        "title": "湖北省人民政府关于公布第八批湖北省文物保护单位的通知",
+        "org": "湖北省人民政府",
+        "ref": "2021年12月9日公告",
+        "verified_type": "official"
+      },
+      {
+        "title": "《中国世界文化遗产预备名单》（万里茶道）",
+        "org": "国家文物局",
+        "ref": "2019年更新名录",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_bagong_protection-en-03a8512341a1.mp3",
+    "seconds": 32.48
+  },
+  {
+    "id": "os_song_history",
+    "lang": "en",
+    "building": "song_qingling",
+    "text": "The Former Residence of Soong Ching Ling in Hankou is located at No. 1 Lihuangpi Road (at Yanjiang Avenue), Jiang'an District. Originally constructed for the Hankou branch of the Russo-Chinese Bank (founded 1896), the building housed the Ministry of Finance during the 1927 Wuhan National Government, when Soong Ching Ling lived and worked there for about seven months. Protected as part of the National-Level 'Hankou Modern Architectural Complex,' it now operates as the Soong Ching Ling Former Residence Memorial Hall.",
+    "citations": [
+      {
+        "title": "宋庆龄汉口旧居纪念馆及汉口近代建筑群公开介绍",
+        "org": "武汉市文化和旅游局 / 央广网公开报道",
+        "ref": "武汉市文物保护单位名录（汉口近代建筑群）",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_song_history-en-b35c2279959c.mp3",
+    "seconds": 35.84
+  },
+  {
+    "id": "os_aug7_history",
+    "lang": "en",
+    "building": "august_7",
+    "text": "Located at No. 139 Poyang Street in Jiang'an District (originally the Jardine Matheson residences in the former British Concession), the Site of the August 7th Conference hosted the CPC Central Committee's emergency meeting on August 7, 1927. The conference set the general policy of agrarian revolution and armed resistance, and Mao Zedong famously stated that 'political power grows out of the barrel of a gun.' It was designated a National-Level Protected Historical Site in the 2nd batch in 1982.",
+    "citations": [
+      {
+        "title": "国务院关于公布第二批全国重点文物保护单位的通知",
+        "org": "中华人民共和国国务院 / 武汉市人民政府",
+        "ref": "1982年第二批全国重点文物保护单位名录",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_aug7_history-en-ce30e7caa638.mp3",
+    "seconds": 34.64
+  },
+  {
+    "id": "os_zhan_history",
+    "lang": "en",
+    "building": "zhan_tianyou",
+    "text": "Located at No. 65 Dongting Street in Jiang'an District, Zhan Tianyou's Former Residence is a well-preserved early-20th-century Western-style brick-and-timber house now serving as a memorial museum. Zhan Tianyou—pioneer of China's modern railway engineering known for the Beijing–Zhangjiakou Railway—resided here while overseeing the Yuehan and Chuanhan railway projects in Hankou. It was listed as a National-Level Protected Historical Site in the 5th batch in 2001.",
+    "citations": [
+      {
+        "title": "国务院关于公布第五批全国重点文物保护单位的通知",
+        "org": "中华人民共和国国务院 / 武汉市人民政府",
+        "ref": "2001年第五批全国重点文物保护单位名录",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_zhan_history-en-6ab868242a52.mp3",
+    "seconds": 31.16
+  },
+  {
+    "id": "os_pinghe_history",
+    "lang": "en",
+    "building": "pinghe_packing",
+    "text": "Situated at No. 10 Qingdao Road in Jiang'an District, the Former Pinghe Packing Plant was established in 1905 by the British firm Liddell Brothers & Co. It is Hankou's earliest and best-preserved large-scale modern mechanical packing complex, prized in industrial architectural history for its long-span steel trusses, early reinforced-concrete slabs, and fire-sprinkler system. Designated a Wuhan Municipal Cultural Heritage Site and Class-I Industrial Heritage, it has been sensitively restored into a vibrant creative and cultural hub.",
+    "citations": [
+      {
+        "title": "武汉市文物保护单位名录与武汉市工业遗产保护清单",
+        "org": "武汉市文化和旅游局 / 中国文明网公开资料",
+        "ref": "武汉市一级工业遗产档案（青岛路10号）",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_pinghe_history-en-ec610e0d1c44.mp3",
+    "seconds": 37.32
+  },
+  {
+    "id": "os_n4a_history",
+    "lang": "en",
+    "building": "new_fourth_army",
+    "text": "The Former Headquarters of the New Fourth Army in Hankou is located at Nos. 332–352 Shengli Street in Jiang'an District. On December 25, 1937, Commander Ye Ting and Deputy Commander Xiang Ying convened a meeting here to officially establish the New Fourth Army Headquarters—making this its very first headquarters site. It was listed in the 7th batch of National-Level Protected Historical Sites in 2013.",
+    "citations": [
+      {
+        "title": "国务院关于核定并公布第七批全国重点文物保护单位的通知",
+        "org": "中华人民共和国国务院 / 武汉历史文化风貌保护网",
+        "ref": "2013年第七批全国重点文物保护单位名录",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_n4a_history-en-8f403c4179a4.mp3",
+    "seconds": 29.04
+  },
+  {
+    "id": "os_cpc_history",
+    "lang": "en",
+    "building": "cpc_central",
+    "text": "Located at Nos. 163–171 Shengli Street in Jiang'an District (historically Simin Street in the former Russian Concession), this early-20th-century building served as the office of the CPC Central Committee organs in 1927. Designated a National-Level Protected Historical Site (7th batch), it now operates as the Memorial Hall of the Former CPC Central Committee Organs in Wuhan.",
+    "citations": [
+      {
+        "title": "武汉中共中央机关旧址纪念馆官方档案",
+        "org": "武汉市人民政府 / 武汉历史文化风貌保护网",
+        "ref": "wuhan.gov.cn & heritagewuhan.cn",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_cpc_history-en-751f145c7113.mp3",
+    "seconds": 26.28
+  },
+  {
+    "id": "os_hsbc_history",
+    "lang": "en",
+    "building": "hsbc_hankou",
+    "text": "Located at Nos. 143–144 Yanjiang Avenue (at the corner of Qingdao Road) in Jiang'an District, the Former HSBC Building in Hankou was rebuilt beginning in 1913 and completed in 1920. As a flagship work along Hankou's waterfront banking row, it is protected under the 6th batch of National-Level Cultural Heritage Sites as part of the 'Hankou Modern Architectural Complex.'",
+    "citations": [
+      {
+        "title": "第六批全国重点文物保护单位“汉口近代建筑群”名录",
+        "org": "国家文物局 / 武汉地方志办公室",
+        "ref": "《汉口租界志》及第六批国保名录",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_hsbc_history-en-77631ddd4db7.mp3",
+    "seconds": 27.04
+  },
+  {
+    "id": "os_orthodox_history",
+    "lang": "en",
+    "building": "orthodox_church",
+    "text": "The Hankou Orthodox Church (formerly St. Alexander Nevsky Church) stands at No. 38 Poyang Street (at Tianjin Road) in Jiang'an District. Originally built in 1885 as a brick-and-timber structure and reconstructed/expanded between 1892 and 1895, it is an important architectural relic of Hankou's historic Russian tea-merchant community, protected as a Hubei Provincial Cultural Heritage Site and Wuhan Excellent Historic Building.",
+    "citations": [
+      {
+        "title": "湖北省文物保护单位与武汉市优秀历史建筑档案",
+        "org": "湖北省文物局 / 武汉市文化和旅游局",
+        "ref": "鄱阳街38号东正教堂文保档案",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_orthodox_history-en-49017770e5e6.mp3",
+    "seconds": 28.72
+  },
+  {
+    "id": "os_ymca_history",
+    "lang": "en",
+    "building": "us_navy_ymca",
+    "text": "Located at No. 10 Lihuangpi Road in Jiang'an District (historically Yima Street in the former Russian Concession), the Former U.S. Navy YMCA Building began construction in 1913 and was completed around 1913–1914. It is protected as both a Hubei Provincial Cultural Heritage Site and a Wuhan First-Batch Class-I Excellent Historic Building.",
+    "citations": [
+      {
+        "title": "武汉市第一批优秀历史建筑名录与湖北省文物保护单位名录",
+        "org": "武汉市人民政府 / 湖北省人民政府",
+        "ref": "黎黄陂路10号一级优秀历史建筑档案",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_ymca_history-en-073fb24c56a6.mp3",
+    "seconds": 25.48
+  },
+  {
+    "id": "os_lihuangpi_overview",
+    "lang": "en",
+    "building": "lihuangpi_road",
+    "text": "Lihuangpi Road in Jiang'an District stretches 604 meters from Yanjiang Avenue in the southeast to Zhongshan Avenue in the northwest. Built in 1900 within the former Russian Concession and officially named Lihuangpi Road in 1946, it preserves dozens of early modern European-style buildings. Designated the 'Lihuangpi Road Street Museum' by the Jiang'an District Government in 1997, it was named a National Tourist and Leisure Block (2nd batch) in 2023.",
+    "citations": [
+      {
+        "title": "第二批国家级旅游休闲街区名单及《汉口租界志》",
+        "org": "文化和旅游部 / 武汉地方志办公室",
+        "ref": "2023年国家级旅游休闲街区公告",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_lihuangpi_overview-en-2e9ea2385fb5.mp3",
+    "seconds": 34.16
+  },
+  {
+    "id": "os_xiananfang_overview",
+    "lang": "en",
+    "building": "xiananfang",
+    "text": "Nestled between Poyang Street, Nanjing Road, and Qingdao Road in Jiang'an District, Xian'anfang was constructed between the 1910s and 1930s as a premier example of Hankou's upscale 'Lifen' (alleyway courtyard) residential compounds. Listed as a Wuhan Excellent Historic Building, it has been revitalized into a cultural lifestyle quarter showcasing Hankou's historic alleyway architecture.",
+    "citations": [
+      {
+        "title": "武汉市优秀历史建筑与里份保护名录",
+        "org": "武汉历史文化风貌保护网 / 武汉市自然资源和规划局",
+        "ref": "heritagewuhan.cn 咸安坊档案",
+        "verified_type": "official"
+      }
+    ],
+    "file": "os_xiananfang_overview-en-cc16eaf5ea64.mp3",
+    "seconds": 28.8
+  },
+  {
+    "id": "bg_checkin_checkout",
+    "lang": "en",
+    "building": "hotel_policy",
+    "text": "Standard check-in at Hotel Panoff (Bagong House) begins at 3:00 PM (15:00), and check-out is by 12:00 noon. Our ground-floor front desk operates 24 hours a day. If you would like to request early check-in, late check-out, or luggage storage, simply tap 'Contact Front Desk' and our team will assist based on availability. For your privacy, this assistant never collects passport or ID numbers—please present your valid ID in person at the front desk upon arrival.",
+    "citations": [
+      {
+        "title": "武汉风貌巴公邸酒店住客入住须知",
+        "source_en": "Hotel Panoff Guest Directory & Check-in Policy",
+        "org": "武汉风貌巴公邸酒店礼宾部",
+        "org_en": "Hotel Panoff Concierge & Front Office",
+        "ref": "公开入住政策：15:00 入住 / 12:00 退房 / 24h 前台",
+        "verified_type": "hotel_policy"
+      }
+    ],
+    "file": "bg_checkin_checkout-en-3294d80454d4.mp3",
+    "seconds": 31.16
+  },
+  {
+    "id": "bg_checkin_checkout",
+    "lang": "zh",
+    "building": "hotel_policy",
+    "text": "武汉风貌巴公邸酒店标准入住时间为 15:00 以后，标准退房时间为次日 12:00 以前；一楼前台提供 24 小时接待服务。如需提前入住、延迟退房或寄存行李，可点击页面「一键转前台」提交需求，由前台按当日房态为您协调。温馨提示：本助手不收集护照号或身份证号等证件信息，办理入住时请携有效身份证件至一楼前台核验。",
+    "citations": [
+      {
+        "title": "武汉风貌巴公邸酒店住客入住须知",
+        "source_en": "Hotel Panoff Guest Directory & Check-in Policy",
+        "org": "武汉风貌巴公邸酒店礼宾部",
+        "org_en": "Hotel Panoff Concierge & Front Office",
+        "ref": "公开入住政策：15:00 入住 / 12:00 退房 / 24h 前台",
+        "verified_type": "hotel_policy"
+      }
+    ],
+    "file": "bg_checkin_checkout-zh-136bf89dcca3.mp3",
+    "seconds": 29.0
+  },
+  {
+    "id": "bg_breakfast",
+    "lang": "en",
+    "building": "hotel_policy",
+    "text": "Hotel Panoff offers a curated breakfast combining à la carte ordering with a semi-buffet spread, featuring both Chinese and Western set menus alongside seasonal Wuhan local specialties. Breakfast is typically served from 7:00 AM to 10:30 AM (please confirm exact hours on your welcome card). For dietary preferences or allergies, tap 'Contact Front Desk' so our kitchen can prepare in advance.",
+    "citations": [
+      {
+        "title": "武汉风貌巴公邸酒店公开餐饮服务说明",
+        "source_en": "Hotel Panoff Dining & Breakfast Service Guide",
+        "org": "武汉风貌巴公邸酒店餐饮部",
+        "org_en": "Hotel Panoff Culinary & Dining Team",
+        "ref": "单点与半自助结合 · 中西式套餐",
+        "verified_type": "hotel_policy"
+      }
+    ],
+    "file": "bg_breakfast-en-61a8e5f6adba.mp3",
+    "seconds": 25.24
+  },
+  {
+    "id": "bg_breakfast",
+    "lang": "zh",
+    "building": "hotel_policy",
+    "text": "酒店为住客提供精致早餐，采用单点与半自助相结合的方式，支持按个人口味选择中式或西式套餐（亦常备武汉特色风味选项）。常规早餐供应时段为 07:00–10:30（具体以入住当日房卡夹及餐厅通知为准）。如有清真、素食或食物过敏需求，欢迎点击「一键转前台」提前备注给餐厅团队。",
+    "citations": [
+      {
+        "title": "武汉风貌巴公邸酒店公开餐饮服务说明",
+        "source_en": "Hotel Panoff Dining & Breakfast Service Guide",
+        "org": "武汉风貌巴公邸酒店餐饮部",
+        "org_en": "Hotel Panoff Culinary & Dining Team",
+        "ref": "单点与半自助结合 · 中西式套餐",
+        "verified_type": "hotel_policy"
+      }
+    ],
+    "file": "bg_breakfast-zh-491c8d575c22.mp3",
+    "seconds": 25.4
+  },
+  {
+    "id": "bg_rooms_facilities",
+    "lang": "en",
+    "building": "hotel_policy",
+    "text": "Preserving the original triangular heritage floor plan, Hotel Panoff features 45 individually shaped guestrooms and suites in a refined vintage-modern aesthetic—including the signature Panoff Suite with a panoramic terrace overlooking Lihuangpi Road. On the ground floor, guests can unwind in the central courtyard garden, Bagong Bistro, and coffee lounge. Complimentary high-speed Wi-Fi, 24-hour concierge, and luggage storage are available throughout the hotel; tap 'Contact Front Desk' for extra beds or laundry requests.",
+    "citations": [
+      {
+        "title": "武汉风貌巴公邸酒店业态与修缮活化公开报道",
+        "source_en": "Hotel Panoff Guest Directory & Heritage Conservation Guide",
+        "org": "武汉市人民政府 / 湖北省人民政府公开报道",
+        "org_en": "Wuhan Municipal Government & Hubei Provincial Heritage Archive",
+        "ref": "wuhan.gov.cn & hubei.gov.cn 2024年12月开业资料",
+        "verified_type": "official"
+      }
+    ],
+    "file": "bg_rooms_facilities-en-4d3a66db28d5.mp3",
+    "seconds": 35.8
+  },
+  {
+    "id": "bg_rooms_facilities",
+    "lang": "zh",
+    "building": "hotel_policy",
+    "text": "酒店在最大程度保留百年历史建筑原貌的基础上，共设有 45 间格局各不相同的复古摩登客房与套房；其中标志性的“巴公套房”配有全景户外露台，可俯瞰黎黄陂路与老汉口街景。一楼配备中庭花园、巴公小酒馆与咖啡空间，全楼覆盖免费高速 Wi-Fi，并提供 24 小时礼宾与行李寄存服务。如需加床、婴儿床或送洗服务，请点「一键转前台」。",
+    "citations": [
+      {
+        "title": "武汉风貌巴公邸酒店业态与修缮活化公开报道",
+        "source_en": "Hotel Panoff Guest Directory & Heritage Conservation Guide",
+        "org": "武汉市人民政府 / 湖北省人民政府公开报道",
+        "org_en": "Wuhan Municipal Government & Hubei Provincial Heritage Archive",
+        "ref": "wuhan.gov.cn & hubei.gov.cn 2024年12月开业资料",
+        "verified_type": "official"
+      }
+    ],
+    "file": "bg_rooms_facilities-zh-a8964920707c.mp3",
+    "seconds": 29.64
+  },
+  {
+    "id": "bg_tea_museum",
+    "lang": "en",
+    "building": "bagong_house",
+    "text": "The Wanli Tea Road Exhibition Hall is located on the ground floor of Bagong House, showcasing Hankou's heritage as the historic 'Tea Port of the Orient' through multimedia displays and archival artifacts. Please note that the exhibition hall is regularly closed on Mondays (subject to public-holiday notices).",
+    "citations": [
+      {
+        "title": "巴公房子万里茶道展览馆公开开放信息",
+        "source_en": "Bagong House — Wanli Tea Road Exhibition Hall Visitor Guide",
+        "org": "湖北省人民政府 / 武汉风貌巴公邸酒店公开资料",
+        "org_en": "Hubei Provincial Heritage Portal & Hotel Panoff Archive",
+        "ref": "hubei.gov.cn & hotelbanov.com 展馆介绍",
+        "verified_type": "official"
+      }
+    ],
+    "file": "bg_tea_museum-en-48d2ca2cae84.mp3",
+    "seconds": 19.0
+  },
+  {
+    "id": "bg_tea_museum",
+    "lang": "zh",
+    "building": "bagong_house",
+    "text": "巴公房子一楼设有“万里茶道展览馆”，通过多媒体与历史展陈系统讲述汉口“东方茶港”与中俄万里茶道的历史记忆。该展馆常规为周一休馆（遇法定节假日或特别活动以现场公告为准），住客与公众均可在开放时段前往参观。",
+    "citations": [
+      {
+        "title": "巴公房子万里茶道展览馆公开开放信息",
+        "source_en": "Bagong House — Wanli Tea Road Exhibition Hall Visitor Guide",
+        "org": "湖北省人民政府 / 武汉风貌巴公邸酒店公开资料",
+        "org_en": "Hubei Provincial Heritage Portal & Hotel Panoff Archive",
+        "ref": "hubei.gov.cn & hotelbanov.com 展馆介绍",
+        "verified_type": "official"
+      }
+    ],
+    "file": "bg_tea_museum-zh-4b83a841c8e4.mp3",
+    "seconds": 19.4
+  },
+  {
+    "id": "bg_address_transit",
+    "lang": "en",
+    "building": "hotel_policy",
+    "text": "Hotel Panoff (Bagong House) is located at No. 73 Dongting Street, Jiang'an District, Wuhan (right beside Lihuangpi Road).\n• Metro: A 10–15 minute walk to Dazhi Road Station (Lines 1 & 6, Exit B, ~1 km) or Jianghan Road Station (Lines 2 & 6, Exit C, ~1.2–1.3 km).\n• Bus & Ferry: 'Poyang St / Lanling Rd' bus stop is right nearby, and the historic Wuhan Customs Ferry Pier is within easy reach for scenic Yangtze River crossings.\n• Airport & Rail: Connect via Metro Line 2 to Tianhe International Airport or Hankou Railway Station, or tap 'Contact Front Desk' to arrange a taxi or car service.",
+    "citations": [
+      {
+        "title": "武汉风貌巴公邸酒店交通与区位公开指引",
+        "source_en": "Hotel Panoff Location, Metro & Yangtze Ferry Transit Guide",
+        "org": "武汉风貌巴公邸酒店公开资料",
+        "org_en": "Hotel Panoff Concierge Desk",
+        "ref": "洞庭街73号 · 地铁1/2/6号线及武汉关轮渡指引",
+        "verified_type": "hotel_policy"
+      }
+    ],
+    "file": "bg_address_transit-en-dba9e3ee124f.mp3",
+    "seconds": 46.6
+  },
+  {
+    "id": "bg_address_transit",
+    "lang": "zh",
+    "building": "hotel_policy",
+    "text": "巴公房子（武汉风貌巴公邸酒店）地址为：武汉市江岸区洞庭街73号（近黎黄陂路、鄱阳街、兰陵路交会处）。\n• 地铁：步行约 10–15 分钟可达「大智路站」（1号线/6号线 B口，约 1 公里）或「江汉路站」（2号线/6号线 C口，约 1.2–1.3 公里）。\n• 公交与轮渡：附近有「鄱阳街兰陵路」公交站；步行可至武汉关轮渡码头，方便乘轮渡夜游长江。\n• 机场/高铁：往返天河机场、汉口站或武汉站可乘坐地铁 2 号线/1 号线换乘，或请前台协助预约网约车/出租车。",
+    "citations": [
+      {
+        "title": "武汉风貌巴公邸酒店交通与区位公开指引",
+        "source_en": "Hotel Panoff Location, Metro & Yangtze Ferry Transit Guide",
+        "org": "武汉风貌巴公邸酒店公开资料",
+        "org_en": "Hotel Panoff Concierge Desk",
+        "ref": "洞庭街73号 · 地铁1/2/6号线及武汉关轮渡指引",
+        "verified_type": "hotel_policy"
+      }
+    ],
+    "file": "bg_address_transit-zh-6fc1606f52ca.mp3",
+    "seconds": 40.6
+  },
+  {
+    "id": "bg_nearby_sights",
+    "lang": "en",
+    "building": "hotel_policy",
+    "text": "Stepping outside Bagong House puts you in the heart of Hankou's historic walking quarter:\n• Right downstairs: Lihuangpi Road Street Museum (a 604-meter heritage street lined with early-20th-century architecture and cafes).\n• 3–10 min walk: Xian'anfang historic alleyway quarter, Hankou River Beach along Yanjiang Avenue, Pinghe Packing Plant (1905 creative hub), August 7th Conference Site, Soong Ching Ling's Former Residence, and Zhan Tianyou's Former Residence.\n• 15–20 min walk: Jianghan Road Pedestrian Street and the Hankou Customs Museum.\n• Short ride or ferry: Yellow Crane Tower and Wuhan Art Museum.",
+    "citations": [
+      {
+        "title": "汉口历史文化风貌区导览与巴公房子周边公开资料",
+        "source_en": "Hankou Historic Cultural District & Lihuangpi Walking Guide",
+        "org": "武汉市文化和旅游局 / 武汉风貌巴公邸酒店公开信息",
+        "org_en": "Wuhan Municipal Bureau of Culture and Tourism & Hotel Panoff",
+        "ref": "黎黄陂路、咸安坊、汉口江滩步行圈指引",
+        "verified_type": "official"
+      }
+    ],
+    "file": "bg_nearby_sights-en-ecbe49eae4f0.mp3",
+    "seconds": 41.52
+  },
+  {
+    "id": "bg_nearby_sights",
+    "lang": "zh",
+    "building": "hotel_policy",
+    "text": "走出巴公房子即置身汉口历史风貌区核心步行圈：\n• 出门即达：黎黄陂路街头博物馆（604米欧式风貌老街，咖啡与独立小店林立）。\n• 步行 3–10 分钟：咸安坊（老汉口高级里份街区）、汉口江滩与沿江大道（赏长江夜景）、平和打包厂旧址（1905年工业遗产文创园）、八七会议会址、宋庆龄汉口旧居与詹天佑故居。\n• 步行约 15–20 分钟：江汉路步行街与江汉关博物馆。\n• 乘船或打车：可便捷前往黄鹤楼、武汉美术馆及东湖风景区。",
+    "citations": [
+      {
+        "title": "汉口历史文化风貌区导览与巴公房子周边公开资料",
+        "source_en": "Hankou Historic Cultural District & Lihuangpi Walking Guide",
+        "org": "武汉市文化和旅游局 / 武汉风貌巴公邸酒店公开信息",
+        "org_en": "Wuhan Municipal Bureau of Culture and Tourism & Hotel Panoff",
+        "ref": "黎黄陂路、咸安坊、汉口江滩步行圈指引",
+        "verified_type": "official"
+      }
+    ],
+    "file": "bg_nearby_sights-zh-3291952a40fe.mp3",
+    "seconds": 37.92
+  },
+  {
+    "id": "bg_history_full",
+    "lang": "en",
+    "building": "bagong_house",
+    "text": "Bagong House was started in 1901 and completed in 1910 by Russian tea merchant J.K. Panoff ('Bagong'), owner of the Fuchang Brick Tea Factory. As Hankou's first multi-story upscale apartment building, it features a signature acute-triangular plan—combining 'Great Bagong' and 'Little Bagong' around a central courtyard—and a fair-faced facade restored from roughly 560,000 historic red bricks. It is a Wuhan Class-I Historic Building, was inscribed on China's World Heritage Tentative List in 2019 ('Wanli Tea Road'), became a Hubei Provincial Cultural Heritage Site in December 2021, and reopened in December 2024 as Hotel Panoff.",
+    "citations": [
+      {
+        "title": "湖北省文物保护单位公告（2021年12月9日）",
+        "source_en": "Hubei Provincial Cultural Heritage Protection Gazette (Dec 9, 2021)",
+        "org": "湖北省人民政府",
+        "org_en": "People's Government of Hubei Province",
+        "ref": "hubei.gov.cn 巴公房子省保公告",
+        "verified_type": "official"
+      },
+      {
+        "title": "《中国世界文化遗产预备名单》（万里茶道）与武汉市修缮专题",
+        "source_en": "China's UNESCO World Heritage Tentative List (Wanli Tea Road) & Wuhan Conservation Report",
+        "org": "国家文物局 / 武汉市人民政府",
+        "org_en": "National Cultural Heritage Administration & Wuhan Municipal Government",
+        "ref": "wuhan.gov.cn 2019年申遗预备名单及2024年活化报道",
+        "verified_type": "official"
+      }
+    ],
+    "file": "bg_history_full-en-3aa14f1ba7e7.mp3",
+    "seconds": 44.24
+  },
+  {
+    "id": "bg_history_full",
+    "lang": "zh",
+    "building": "bagong_house",
+    "text": "巴公房子始建于1901年、建成于1910年（清宣统二年），由俄国茶商 J.K.巴诺夫（J.K. Panoff，俗称“巴公”）出资兴建，是汉口第一座多层高端公寓建筑。大楼平面呈独特的锐角三角形，由“大巴公”和“小巴公”围合出三角形内院，外立面采用约56万块手工修复的清水红砖。保护级别上，它是武汉市一级优秀历史建筑，2019年作为“万里茶道”重要遗产点入选《中国世界文化遗产预备名单》，2021年12月获批列为湖北省文物保护单位；经保护性修缮后，于2024年12月以“武汉风貌巴公邸酒店”对外开放。",
+    "citations": [
+      {
+        "title": "湖北省文物保护单位公告（2021年12月9日）",
+        "source_en": "Hubei Provincial Cultural Heritage Protection Gazette (Dec 9, 2021)",
+        "org": "湖北省人民政府",
+        "org_en": "People's Government of Hubei Province",
+        "ref": "hubei.gov.cn 巴公房子省保公告",
+        "verified_type": "official"
+      },
+      {
+        "title": "《中国世界文化遗产预备名单》（万里茶道）与武汉市修缮专题",
+        "source_en": "China's UNESCO World Heritage Tentative List (Wanli Tea Road) & Wuhan Conservation Report",
+        "org": "国家文物局 / 武汉市人民政府",
+        "org_en": "National Cultural Heritage Administration & Wuhan Municipal Government",
+        "ref": "wuhan.gov.cn 2019年申遗预备名单及2024年活化报道",
+        "verified_type": "official"
+      }
+    ],
+    "file": "bg_history_full-zh-d14e3421d4b8.mp3",
+    "seconds": 44.24
+  }
+]

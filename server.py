@@ -1,20 +1,17 @@
 """FastAPI unified server for SAIG item52 (#23 Old Street Guide & #32 Bagong House Guest Assistant)."""
 from __future__ import annotations
 
-import base64
+import asyncio
 import csv
 import hashlib
 import io
 import json
 import os
 import re
-import shutil
 import struct
-import subprocess
 import tempfile
 import urllib.request
 import uuid
-import wave
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
@@ -58,7 +55,7 @@ _load_optional_dotenv()
 seed_corpora(DB_PATH)
 engine = GroundedQAEngine(DB_PATH)
 
-app = FastAPI(title="SAIG item52 — 江岸老街讲解 & 巴公房子住客助手", version="1.0.0")
+app = FastAPI(title="江岸老街讲解与巴公房子礼宾", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -104,112 +101,184 @@ class TTSRequest(BaseModel):
 
 
 _TTS_CACHE_DIR = Path(tempfile.gettempdir()) / "saig_item52_tts_cache_v2"
-_TTS_VOICE_CACHE: dict[str, str] = {}
+_SSE_SUBSCRIBERS: dict[str, set[tuple[asyncio.AbstractEventLoop, asyncio.Queue[tuple[str, dict[str, object]]]]]] = {}
 
 
-def _resolve_macos_voice(lang: str) -> str:
-    if lang in _TTS_VOICE_CACHE:
-        return _TTS_VOICE_CACHE[lang]
-    default_v = "Samantha" if lang == "en" else "Tingting"
-    if not shutil.which("say"):
-        return default_v
-    try:
-        out = subprocess.check_output(["say", "-v", "?"], text=True, timeout=4)
-        lines = out.splitlines()
-        prefs = ["Samantha", "Daniel", "Karen", "Eddy (English (US))"] if lang == "en" else ["Tingting", "Meijia", "Eddy (Chinese (China mainland))", "Flo (Chinese (China mainland))"]
-        for p in prefs:
-            for ln in lines:
-                if ln.startswith(p):
-                    _TTS_VOICE_CACHE[lang] = p
-                    return p
-        tag = "en_US" if lang == "en" else "zh_CN"
-        for ln in lines:
-            if tag in ln:
-                vname = ln.split(tag)[0].strip()
-                if vname:
-                    _TTS_VOICE_CACHE[lang] = vname
-                    return vname
-    except Exception:
-        pass
-    _TTS_VOICE_CACHE[lang] = default_v
-    return default_v
+def _publish_sse(topic: str, event_name: str, payload: dict[str, object]) -> None:
+    """Thread-safe non-blocking SSE broadcast to all active subscribers of a topic."""
+    subs = list(_SSE_SUBSCRIBERS.get(topic, set()))
+    for loop, q in subs:
+        def _put(target_q: asyncio.Queue[tuple[str, dict[str, object]]] = q) -> None:
+            if target_q.full():
+                try:
+                    target_q.get_nowait()
+                except Exception:
+                    pass
+            try:
+                target_q.put_nowait((event_name, payload))
+            except Exception:
+                pass
 
-
-def _pcm_to_wav(pcm_bytes: bytes, sample_rate: int = 24000, channels: int = 1) -> bytes:
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as wf:
-        wf.setnchannels(channels)
-        wf.setsampwidth(2)
-        wf.setframerate(sample_rate)
-        wf.writeframes(pcm_bytes)
-    return buf.getvalue()
-
-
-def _synthesize_neural_tts(clean_text: str, lang: str, voice_override: str = "") -> tuple[bytes, str, str] | None:
-    """Synthesize expressive, emotional, naturally-phrased neural voice via Gemini Flash TTS gateway."""
-    base = (os.environ.get("TTS_API_BASE") or os.environ.get("IMAGE_API_BASE") or "").strip().rstrip("/")
-    key = (os.environ.get("TTS_API_KEY") or os.environ.get("IMAGE_API_KEY") or "").strip()
-    model = (os.environ.get("TTS_MODEL") or "gemini-3.8-flash-tts").strip()
-    if not base or not key or os.environ.get("SAIG_OFFLINE_EVAL") == "1":
-        return None
-
-    voice_name = (voice_override or ("Kore" if lang == "en" else "Aoede")).strip()
-    if lang == "en":
-        director_prompt = (
-            "Read the following Wuhan Jiang'an heritage guide passage aloud warmly, expressively, "
-            "and naturally like a seasoned museum docent. Use clear sentence phrasing, gentle pauses "
-            "at commas and periods, and warm emphasis on dates and landmark names. Speak ONLY the passage:\n"
-            f"{clean_text}"
-        )
-    else:
-        director_prompt = (
-            "请以温柔、富有画面感与情感温度的武汉江岸老街资深讲解员口吻朗读下面这段文字。"
-            "要求语义断句清晰、逗号轻停、句号与重点年代和地标名称处自然放缓停顿、语气抑扬顿挫，不要读出本指令，只朗读原文：\n"
-            f"{clean_text}"
-        )
-
-    payload = json.dumps({
-        "contents": [{"parts": [{"text": director_prompt}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
-        },
-    }).encode("utf-8")
-
-    url = f"{base}/v1beta/models/{model}:generateContent"
-    headers = {
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {key}",
-        "User-Agent": "Mozilla/5.0",
-    }
-    for attempt in range(2):
         try:
-            req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
-            with urllib.request.urlopen(req, timeout=28) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-            parts = (((body.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
-            for p in parts:
-                if isinstance(p, dict) and isinstance(p.get("inlineData"), dict):
-                    mime = str(p["inlineData"].get("mimeType") or "")
-                    raw = base64.b64decode(p["inlineData"]["data"])
-                    if "l16" in mime.lower() or "pcm" in mime.lower():
-                        m_rate = re.search(r"rate=(\d+)", mime)
-                        rate = int(m_rate.group(1)) if m_rate else 24000
-                        return _pcm_to_wav(raw, rate, 1), "audio/wav", f"{model} ({voice_name})"
-                    return raw, mime or "audio/wav", f"{model} ({voice_name})"
-                txt = str(p.get("text") or "") if isinstance(p, dict) else ""
-                m_l16 = re.search(r"data:audio/l16[^;]*;\s*rate=(\d+)[^,]*;base64,([A-Za-z0-9+/=\s]+)", txt)
-                if m_l16:
-                    rate = int(m_l16.group(1))
-                    pcm = base64.b64decode(re.sub(r"\s+", "", m_l16.group(2)))
-                    return _pcm_to_wav(pcm, rate, 1), "audio/wav", f"{model} ({voice_name})"
-                m_any = re.search(r"data:(audio/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=\s]+)", txt)
-                if m_any:
-                    raw = base64.b64decode(re.sub(r"\s+", "", m_any.group(2)))
-                    return raw, m_any.group(1), f"{model} ({voice_name})"
-        except Exception as exc:
-            print(f"[item52 tts] neural attempt {attempt + 1} err: {exc!r}", flush=True)
-    return None
+            loop.call_soon_threadsafe(_put)
+        except Exception:
+            pass
+
+
+def reset_demo_data() -> dict[str, int]:
+    """Reset SQLite DB to clean demo state: wipe test tickets & duplicate sessions, re-seed 1901-1910 corpora & clean samples."""
+    counts = seed_corpora(DB_PATH)
+    engine._load_indices()
+    now_iso = datetime.now(timezone.utc).isoformat()
+    conn = get_connection(DB_PATH)
+    cur = conn.cursor()
+    cur.execute("DELETE FROM handoff_tickets;")
+    cur.execute("DELETE FROM chat_sessions;")
+    cur.execute("DELETE FROM qa_logs;")
+
+    clean_tickets = [
+        (
+            "FD-0920-A108",
+            "Ms. Clara Bennett",
+            "302",
+            "Late Check-out / 延迟退房",
+            "en",
+            "Request late check-out until 13:30 before airport train",
+            "pending",
+            "",
+            now_iso,
+            now_iso,
+        ),
+        (
+            "FD-0942-B214",
+            "周先生",
+            "408",
+            "Heritage Walk / 老街导览预约",
+            "zh",
+            "预约下午 15:00 黎黄陂路与平和打包厂双语漫步讲解",
+            "pending",
+            "",
+            now_iso,
+            now_iso,
+        ),
+        (
+            "FD-0835-C309",
+            "Mr. Henri Martin",
+            "215",
+            "Transit & Taxi / 路线与叫车",
+            "en",
+            "Morning taxi to Hankou Railway Station",
+            "resolved",
+            "Taxi arranged at Dongting St entrance",
+            now_iso,
+            now_iso,
+        ),
+    ]
+    cur.executemany(
+        """
+        INSERT INTO handoff_tickets (ticket_code, guest_label, room_number, category, lang, note, status, staff_reply, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        clean_tickets,
+    )
+
+    clean_sessions = [
+        (
+            "demo_23_bagong_origin",
+            "old_street",
+            "巴公房子（1901–1910）建造历史与红砖形制",
+            "bagong_house",
+            json.dumps([
+                {
+                    "id": "t_demo_bg_1",
+                    "query": "巴公房子是什么时候建成的？建筑外观有什么特点？",
+                    "loading": False,
+                    "streaming": False,
+                    "elapsed": 620,
+                    "answer": (
+                        "巴公房子（1901–1910）是近代汉口首座多层高端公寓，也是中俄“万里茶道”的重要历史见证。\n"
+                        "- **建造年代与业主**：始建于 1901 年、1910 年正式落成，由俄国茶商 J.K. 巴诺夫出资兴建。\n"
+                        "- **锐角红砖形制**：平面呈独特的锐角三角形，由大巴公与小巴公围合内院，保护修缮中逐一甄别修复约 56 万块清水老红砖。\n"
+                        "- **文保认定**：2019 年列入《中国世界文化遗产预备名单》（万里茶道），2021 年获批第八批湖北省文物保护单位。"
+                    ),
+                    "citations": [
+                        {
+                            "entity_id": "bagong_house",
+                            "title": "《武汉市优秀历史建筑保护图录》与武汉市人民政府公开资料",
+                            "org": "武汉市人民政府 / 武汉市自然资源和规划局",
+                            "ref": "wuhan.gov.cn 巴公房子历史沿革公开档案",
+                            "url": "https://www.wuhan.gov.cn/",
+                        },
+                        {
+                            "entity_id": "bagong_house",
+                            "title": "湖北省人民政府关于公布第八批湖北省文物保护单位的通知",
+                            "org": "湖北省人民政府",
+                            "ref": "2021年12月9日公告",
+                            "url": "https://www.hubei.gov.cn/",
+                        },
+                    ],
+                    "refusal": False,
+                    "privacyBlocked": False,
+                    "handoffSuggested": False,
+                    "entityId": "bagong_house",
+                    "failed": False,
+                }
+            ], ensure_ascii=False),
+            1,
+            now_iso,
+        ),
+        (
+            "demo_23_pinghe_industrial",
+            "old_street",
+            "平和打包厂旧址工业遗产与文创活化",
+            "pinghe_packing",
+            json.dumps([
+                {
+                    "id": "t_demo_ph_1",
+                    "query": "平和打包厂旧址是哪一年建造的？现在改造成什么空间了？",
+                    "loading": False,
+                    "streaming": False,
+                    "elapsed": 540,
+                    "answer": (
+                        "平和打包厂旧址建于 1905 年，是汉口现存最完整的早期近代大型机械打包厂工业遗产。\n"
+                        "- **历史原貌**：位于江岸区青岛路 10 号，由英商平和洋行创办，保留了大跨度钢梁与早期钢筋混凝土楼板结构。\n"
+                        "- **活化现状**：列为武汉市文物保护单位及市级一级工业遗产，现保护性修缮为集展览、书店与文化创意办公于一体的开放园区。"
+                    ),
+                    "citations": [
+                        {
+                            "entity_id": "pinghe_packing",
+                            "title": "武汉市文物保护单位名录与武汉市工业遗产保护清单",
+                            "org": "武汉市文化和旅游局",
+                            "ref": "青岛路10号工业遗产档案",
+                            "url": "https://wlj.wuhan.gov.cn/",
+                        }
+                    ],
+                    "refusal": False,
+                    "privacyBlocked": False,
+                    "handoffSuggested": False,
+                    "entityId": "pinghe_packing",
+                    "failed": False,
+                }
+            ], ensure_ascii=False),
+            1,
+            now_iso,
+        ),
+    ]
+    cur.executemany(
+        """
+        INSERT INTO chat_sessions (id, corpus_id, title, building_id, turns_json, is_demo, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        """,
+        clean_sessions,
+    )
+    conn.commit()
+    conn.close()
+    return {
+        "buildings": counts["buildings"],
+        "fact_cards": counts["fact_cards"],
+        "tickets": len(clean_tickets),
+        "sessions": len(clean_sessions),
+    }
 
 
 def _shape_expressive_phrasing(text: str, lang: str) -> str:
@@ -230,7 +299,7 @@ def _shape_expressive_phrasing(text: str, lang: str) -> str:
 
 
 def _get_deepseek_voice_key() -> str:
-    return (os.environ.get("DEEPSEEK_TTS_API_KEY") or os.environ.get("DEEPSEEK_TOOLS_API_KEY") or "").strip()
+    return (os.environ.get("DEEPSEEK_TTS_API_KEY") or os.environ.get("DEEPSEEK_TOOLS_API_KEY") or os.environ.get("DEEPSEEK_API_KEY") or "").strip()
 
 
 def _normalize_wav(raw: bytes) -> bytes:
@@ -279,7 +348,7 @@ def _synthesize_deepseek_tts(clean_text: str, lang: str, voice_override: str = "
             req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
             with urllib.request.urlopen(req, timeout=25) as resp:
                 raw = resp.read()
-            if len(raw) > 1000 and raw[:4] == b"RIFF":
+            if len(raw) > 1000 and raw[:4] == b"RIFF" and raw[8:12] == b"WAVE":
                 return _normalize_wav(raw), "audio/wav", f"DeepSeek TTS ({voice_id})"
         except Exception as exc:
             print(f"[item52 tts] deepseek attempt {attempt + 1} err: {exc!r}", flush=True)
@@ -291,7 +360,7 @@ async def transcribe_asr(request: Request) -> dict[str, object]:
     """DeepSeek Official ASR (/v1/tools/asr): accepts 16kHz 16-bit PCM WAV or Ogg Opus (<=8MiB)."""
     key = _get_deepseek_voice_key()
     if not key:
-        raise HTTPException(status_code=503, detail="语音识别服务未配置（需要 DEEPSEEK_TTS_API_KEY 或 DEEPSEEK_TOOLS_API_KEY）")
+        raise HTTPException(status_code=503, detail="语音识别暂不可用，请改用文字输入")
     raw = await request.body()
     if not raw:
         raise HTTPException(status_code=400, detail="未收到音频数据")
@@ -324,7 +393,7 @@ async def transcribe_asr(request: Request) -> dict[str, object]:
             data = json.loads(resp.read().decode("utf-8"))
     except Exception as exc:
         print(f"[item52 asr] deepseek err: {exc!r}", flush=True)
-        raise HTTPException(status_code=502, detail="DeepSeek 语音识别暂时不可用，请重试")
+        raise HTTPException(status_code=502, detail="语音识别暂时不可用，请重试")
     text = str(data.get("text") or "").strip()
     if not text:
         raise HTTPException(status_code=422, detail="没有听清，请再说一次")
@@ -337,70 +406,31 @@ async def transcribe_asr(request: Request) -> dict[str, object]:
 
 @app.post("/api/tts")
 def synthesize_tts(req: TTSRequest) -> Response:
-    """DeepSeek Official TTS (stella/tide, expressive phrasing) with disk cache and graceful fallback."""
-    clean = " ".join(req.text.split())[:1000]
-    voice_req = (req.voice or "stella").strip().lower()
-    _TTS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    cache_key = hashlib.sha256(f"deepseek-v1|{req.lang}|{voice_req}|{clean}".encode("utf-8")).hexdigest()[:22]
-    wav_cache = _TTS_CACHE_DIR / f"{cache_key}.wav"
-    meta_cache = _TTS_CACHE_DIR / f"{cache_key}.meta"
-    if wav_cache.exists() and wav_cache.stat().st_size > 2000:
-        meta_raw = meta_cache.read_text(encoding="utf-8").strip() if meta_cache.exists() else f"deepseek-tts|DeepSeek TTS ({voice_req})"
-        if "|" in meta_raw:
-            eng_name, vlabel = meta_raw.split("|", 1)
-        else:
-            eng_name, vlabel = "deepseek-tts", meta_raw
-        return Response(
-            content=wav_cache.read_bytes(),
-            media_type="audio/wav",
-            headers={"X-TTS-Voice": vlabel, "X-TTS-Engine": eng_name, "Cache-Control": "public, max-age=86400"},
-        )
-
-    ds = _synthesize_deepseek_tts(clean, req.lang, voice_req)
-    if ds is not None:
-        audio_bytes, media_type, vlabel = ds
-        wav_cache.write_bytes(audio_bytes)
-        meta_cache.write_text(f"deepseek-tts|{vlabel}", encoding="utf-8")
-        return Response(
-            content=audio_bytes,
-            media_type=media_type,
-            headers={"X-TTS-Voice": vlabel, "X-TTS-Engine": "deepseek-tts", "Cache-Control": "public, max-age=86400"},
-        )
-
-    neural = _synthesize_neural_tts(clean, req.lang, "")
-    if neural is not None:
-        audio_bytes, media_type, vlabel = neural
-        if media_type == "audio/wav" and len(audio_bytes) > 2000:
-            wav_cache.write_bytes(audio_bytes)
-            meta_cache.write_text(f"neural-expressive|{vlabel}", encoding="utf-8")
-        return Response(
-            content=audio_bytes,
-            media_type=media_type,
-            headers={"X-TTS-Voice": vlabel, "X-TTS-Engine": "neural-expressive", "Cache-Control": "public, max-age=86400"},
-        )
-
-    if not shutil.which("say"):
-        raise HTTPException(status_code=501, detail="TTS synthesizer unavailable on this host")
-    voice = _resolve_macos_voice(req.lang)
-    digest = hashlib.sha256(f"{voice}|{clean}".encode("utf-8")).hexdigest()[:20]
-    out_m4a = _TTS_CACHE_DIR / f"{digest}.m4a"
-    if not out_m4a.exists() or out_m4a.stat().st_size < 500:
-        res = subprocess.run(
-            ["say", "-v", voice, "-o", str(out_m4a), "--data-format=aac", clean],
-            capture_output=True,
-            timeout=20,
-        )
-        if res.returncode != 0 or not out_m4a.exists():
-            raise HTTPException(status_code=500, detail="TTS synthesis failed")
-    return Response(
-        content=out_m4a.read_bytes(),
-        media_type="audio/mp4",
-        headers={
-            "X-TTS-Voice": f"{voice} ({'en-US' if req.lang == 'en' else 'zh-CN'})",
-            "X-TTS-Engine": "local-fallback",
-            "Cache-Control": "public, max-age=3600",
-        },
-    )
+    clean = " ".join(req.text.split())
+    if not clean:
+        raise HTTPException(status_code=422, detail="没有可朗读的文字")
+    voice = (req.voice or os.getenv("DEEPSEEK_TTS_VOICE") or "stella").strip().lower()
+    if voice not in ("stella", "tide"):
+        raise HTTPException(status_code=422, detail="不支持该音色")
+    digest = hashlib.sha256(f"deepseek-only-v1|{req.lang}|{voice}|{clean}".encode()).hexdigest()
+    cache = _TTS_CACHE_DIR / f"{digest}.wav"
+    audio = cache.read_bytes() if cache.is_file() else b""
+    if len(audio) < 1000 or audio[:4] != b"RIFF" or audio[8:12] != b"WAVE":
+        result = _synthesize_deepseek_tts(clean, req.lang, voice)
+        if result is None:
+            raise HTTPException(status_code=503, detail="语音讲解暂不可用，请稍后重试")
+        audio = result[0]
+        try:
+            cache.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=cache.parent, delete=False) as tmp:
+                tmp.write(audio)
+            os.replace(tmp.name, cache)
+        except OSError:
+            pass  # Playback does not depend on a writable cache.
+    return Response(content=audio, media_type="audio/wav", headers={
+        "X-TTS-Voice": f"DeepSeek TTS ({voice})", "X-TTS-Engine": "deepseek-tts",
+        "Cache-Control": "private, no-store",
+    })
 
 
 def _load_rich_buildings() -> dict[str, object]:
@@ -580,7 +610,7 @@ def get_sources(
             media_type="text/csv; charset=utf-8",
             headers={"Content-Disposition": 'attachment; filename="saig-item52-sources.csv"'},
         )
-    lines = ["# SAIG item52 史实与资料出处清单", "", "| 语料 | 实体 | 出处文献 | 发布机构 | 参考索引 |", "|---|---|---|---|---|"]
+    lines = ["# 江岸老街史实与资料出处清单", "", "| 语料 | 实体 | 出处文献 | 发布机构 | 参考索引 |", "|---|---|---|---|---|"]
     for r in rows:
         lines.append(f"| {r['corpus_id']} | {r['entity_id']} | {r['title']} | {r['org']} | {r['ref']} |")
     return PlainTextResponse(
@@ -619,12 +649,13 @@ def create_handoff(req: HandoffCreate) -> dict[str, object]:
     conn.commit()
     row = dict(cur.execute("SELECT * FROM handoff_tickets WHERE id = ?", (ticket_id,)).fetchone())
     conn.close()
+    _publish_sse("frontdesk", "handoff_created", {"ticket": row})
     return {
         "ticket": row,
         "eta_message": (
-            f"Front desk notified (Ticket {ticket_code}). Our 24-hour concierge will respond within 3 minutes."
+            f"Front desk notified (Ticket {ticket_code})."
             if req.lang == "en"
-            else f"已一键通知一楼 24 小时前台（工单号 {ticket_code}），礼宾人员将在 3 分钟内响应。"
+            else f"已一键通知一楼 24 小时前台（工单号 {ticket_code}）。"
         ),
     }
 
@@ -647,13 +678,57 @@ def update_handoff(ticket_id: int, req: HandoffPatch) -> dict[str, object]:
         conn.close()
         raise HTTPException(status_code=404, detail="Ticket not found")
     cur.execute(
-        "UPDATE handoff_tickets SET status = ?, staff_reply = ?, updated_at = ? WHERE id = ?",
+        "UPDATE handoff_tickets SET status = ?, staff_reply = ?, updated_at = ? WHERE id = ? AND status != 'resolved'",
         (req.status, req.staff_reply.strip(), now, ticket_id),
     )
     conn.commit()
     updated = dict(cur.execute("SELECT * FROM handoff_tickets WHERE id = ?", (ticket_id,)).fetchone())
     conn.close()
+    _publish_sse("frontdesk", "handoff_updated", {"ticket": updated})
     return {"ticket": updated}
+
+
+@app.get("/api/stream")
+async def stream_events(request: Request, topic: str = Query(default="frontdesk")) -> StreamingResponse:
+    """Real-time SSE channel (e.g. /api/stream?topic=frontdesk) for dual-window concierge sync."""
+    loop = asyncio.get_running_loop()
+    q: asyncio.Queue[tuple[str, dict[str, object]]] = asyncio.Queue(maxsize=128)
+    subs = _SSE_SUBSCRIBERS.setdefault(topic, set())
+    entry = (loop, q)
+    subs.add(entry)
+
+    async def _gen():
+        try:
+            yield f"event: connected\ndata: {json.dumps({'topic': topic, 'ok': True}, ensure_ascii=False)}\n\n"
+            while True:
+                if await request.is_disconnected():
+                    break
+                try:
+                    ev_name, payload = await asyncio.wait_for(q.get(), timeout=15.0)
+                    yield f"event: {ev_name}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+                except asyncio.TimeoutError:
+                    yield ": heartbeat\n\n"
+        finally:
+            subs.discard(entry)
+
+    return StreamingResponse(
+        _gen(),
+        media_type="text/event-stream; charset=utf-8",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
+
+
+@app.post("/api/demo/reset")
+def api_reset_demo() -> dict[str, object]:
+    if os.environ.get("SAIG_ENABLE_DEMO_RESET") != "1":
+        raise HTTPException(status_code=404)
+    summary = reset_demo_data()
+    _publish_sse("frontdesk", "demo_reset", summary)
+    return {"ok": True, **summary}
 
 
 app.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
@@ -661,6 +736,12 @@ app.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
 
 @app.get("/")
 def index() -> FileResponse:
+    return FileResponse(str(WEB_DIR / "index.html"), headers={"Cache-Control": "no-store"})
+
+
+@app.get("/hotel")
+@app.get("/hotel/")
+def hotel_index() -> FileResponse:
     return FileResponse(str(WEB_DIR / "index.html"), headers={"Cache-Control": "no-store"})
 
 

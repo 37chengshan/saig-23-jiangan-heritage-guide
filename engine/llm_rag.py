@@ -191,7 +191,7 @@ def _system_prompt(corpus_id: str, lang: str) -> str:
         "严格遵守以下原则：\n"
         "1. 紧扣住客的具体场景（如深夜抵店、带儿童/老人、行李、交通换乘、早餐、周边散步、建筑历史）直接给出实用、体贴的解答。\n"
         "2. 涉及巴公房子历史时必须依据下方核验档案并注明出处，不编造未核实的房价、Wi-Fi 密码或私密设施细节。\n"
-        "3. 隐私红线：绝不索取或记录住客的护照号、身份证号、银行卡号；如涉及登记证件或需延迟退房、加婴儿床、叫车、人工协助，"
+        "3. 隐私保护：绝不索取或记录住客的护照号、身份证号、银行卡号；如涉及登记证件或需延迟退房、加婴儿床、叫车、人工协助，"
         "明确建议住客点击「一键转前台 / Contact Front Desk」由一楼 24 小时礼宾处理。\n"
         f"4. {lang_rule} 简洁清晰，控制在 120–240 字/词以内。"
     )
@@ -281,8 +281,8 @@ def stream_rag_qa(
     if not llm_is_configured():
         yield ("error", {
             "error": True,
-            "message": "模型暂不可用，请稍后重试",
-            "detail": "未配置 LLM_API_KEY 或 OPENDESIGN_API_KEY",
+            "message": "AI 服务暂不可用，请稍后重试",
+            "detail": "在线生成暂未开启",
             "model": model,
         })
         return
@@ -375,7 +375,7 @@ def stream_rag_qa(
     if last_exc is not None and not full_parts:
         yield ("error", {
             "error": True,
-            "message": "模型暂不可用，请稍后重试",
+            "message": "AI 服务暂不可用，请稍后重试",
             "model": actual_model,
         })
         return
@@ -384,7 +384,7 @@ def stream_rag_qa(
     if not full_text:
         yield ("error", {
             "error": True,
-            "message": "模型暂不可用，请稍后重试",
+            "message": "AI 服务暂不可用，请稍后重试",
             "model": actual_model,
         })
         return
