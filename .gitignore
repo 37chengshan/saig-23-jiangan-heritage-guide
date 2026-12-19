@@ -1,0 +1,33 @@
+.venv/
+venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.log
+outputs/marked_uploads/
+outputs/topic_history.json
+
+# --- SAIG delivery git hygiene baseline ---
+node_modules/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+.gradle/
+.kotlin/
+.env.*
+!.env.example
+!env.example
+*.sqlite*
+*.db-wal
+*.db-shm
+.thumbs/
+
+# Runtime-generated SQLite state (rebuilt from seed data on startup)
+data/knowledge_base.db
+
+# --- SAIG delivery git hygiene baseline ---
+*.sqlite*
