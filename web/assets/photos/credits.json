@@ -1,0 +1,68 @@
+{
+  "bagong_house": {
+    "file": "/static/assets/photos/bagong_house.jpg",
+    "author": "Saigyouji-Noriko",
+    "license": "CC BY-SA 4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20240526-%E5%B7%B4%E5%85%AC%E6%88%BF%E5%AD%90-%E6%AD%A3%E9%9D%A2.png"
+  },
+  "bagong_side": {
+    "file": "/static/assets/photos/bagong_side.jpg",
+    "author": "Towerman",
+    "license": "CC BY-SA 3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ba_Gong_House_in_Hankou_2.jpg"
+  },
+  "song_qingling": {
+    "file": "/static/assets/photos/song_qingling.jpg",
+    "author": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20240622_Former_Russo-Chinese_Bank_Building_in_Hankou.jpg"
+  },
+  "august_7": {
+    "file": "/static/assets/photos/august_7.jpg",
+    "author": "Saigyouji-Noriko",
+    "license": "CC BY-SA 4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20240526-%E5%85%AB%E4%B8%83%E4%BC%9A%E8%AE%AE%E4%BC%9A%E5%9D%80-%E6%AD%A3%E9%9D%A2%E4%BF%AF%E7%9E%B0.png"
+  },
+  "zhan_tianyou": {
+    "file": "/static/assets/photos/zhan_tianyou.jpg",
+    "author": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20240622_Former_Residence_of_Jeme_Tien_Yow_01.jpg"
+  },
+  "pinghe_packing": {
+    "file": "/static/assets/photos/pinghe_packing.jpg",
+    "author": "Windmemories",
+    "license": "CC BY-SA 4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20240622_Former_Site_of_Ping_He_Packaging_Factory_01.jpg"
+  },
+  "new_fourth_army": {
+    "file": "/static/assets/photos/new_fourth_army.jpg",
+    "author": "Time-137",
+    "license": "CC BY-SA 4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E6%B1%89%E5%8F%A3%E6%96%B0%E5%9B%9B%E5%86%9B%E5%86%9B%E9%83%A8%E6%97%A7%E5%9D%80%E4%B8%BB%E4%BD%93.jpg"
+  },
+  "cpc_central": {
+    "file": "/static/assets/photos/cpc_central.jpg",
+    "author": "霧島聖",
+    "license": "CC BY-SA 4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%B1%89%E4%B8%AD%E5%85%B1%E4%B8%AD%E5%A4%AE%E6%9C%BA%E5%85%B3%E6%97%A7%E5%9D%80.jpg"
+  },
+  "hsbc_hankou": {
+    "file": "/static/assets/photos/hsbc_hankou.jpg",
+    "author": "Howchou",
+    "license": "CC BY-SA 3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:HSBC_building_in_Hankou.jpg"
+  },
+  "orthodox_church": {
+    "file": "/static/assets/photos/orthodox_church.jpg",
+    "author": "Chen Huang",
+    "license": "CC BY 3.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E6%B1%89%E5%8F%A3%E4%B8%9C%E6%AD%A3%E6%95%99%E5%A0%82_-_Hankou_Orthodox_Church_-_2016.04_-_panoramio.jpg"
+  },
+  "us_navy_ymca": {
+    "file": "/static/assets/photos/us_navy_ymca.jpg",
+    "author": "Saigyouji-Noriko",
+    "license": "CC BY-SA 4.0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:20240719-%E6%B1%89%E5%8F%A3%E7%BE%8E%E5%9B%BD%E6%B5%B7%E5%86%9B%E9%9D%92%E5%B9%B4%E4%BC%9A%E6%97%A7%E5%9D%80.jpg"
+  }
+}
