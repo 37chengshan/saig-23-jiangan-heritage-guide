@@ -1,32 +1,23 @@
 <p align="center"><img src="docs/icon.svg" width="64" alt=""></p>
 <h1 align="center">江岸老街故事讲解智能体</h1>
 
-**评测口径**：20 道题与 5 条拒答为本地自测，不是盲测。离线脚本检查实体、语言、关键词和引用；在线脚本用“暂无确切资料”等短语判定拒答，不代替人工史实审核。线上回答是否调用模型取决于服务配置。
-
-在江岸老街点一栋建筑，听一段讲解，再顺着回答里的出处回查史料。
-
-[▶ 在线体验](https://heritage.citygenius.top/) · [🏠 数命平台总站](https://hub.citygenius.top/) · ▶ 演示视频：待补
-
-## 对照赛题
-
-| 要求 | 实现方式 | 状态 |
-| --- | --- | :---: |
-| 覆盖 10 栋老建筑的问答，支持语音 | 地图上可选 10 栋建筑，支持麦克风提问、预录讲解与在线朗读。 | ✅ |
-| 每条史实标出处，没把握就说“暂无确切资料” | 资料不足时提示「暂无确切资料」。15 张事实卡均有引用，但部分链接只到发布机构首页，需按标题复查。 | ⚠️ |
-| 中英文都可 | 建筑资料和问答支持中英文，讲解可暂停、继续。 | ✅ |
-
-### 验收标准
-
-| 标准 | 分值 | 实测证据 |
-| --- | ---: | --- |
-| 导师 20 问答对 ≥17 问 | 35 | `python tests/test_item52.py` 对 20 道老街样题设 ≥17 的断言，现场题尚需导师验证。 |
-| 每条史实有出处 | 30 | [语料](data/old_street_corpus.json) 的 15/15 张事实卡含引用；[出处清单](docs/出处清单.md) 可逐条对照。 |
-| 不编造 | 20 | [缺乏依据时拒答](docs/images/02-refusal-and-map-1440.png)。再试问未记载的私人逸事，核对是否拒答。 |
-| 说明完整 | 15 | [一页说明](docs/一页说明.md)、[资料后台](docs/images/06-admin-sources.png) 和下方启动步骤。 |
-
-## 架构
+[打开老街导览](https://heritage.citygenius.top/) · [数命平台总站](https://hub.citygenius.top/) · [演示视频](https://c.wss.ink/f/oupilc8i6pa)（有效至 2026 年 12 月 26 日） · [架构图](docs/architecture.png)
 
 ![江岸老街故事讲解智能体架构图](docs/architecture.png)
+
+## 多人同时访问
+
+最近的问答记录由访客共享，继续同一段对话可能覆盖彼此的内容。请各自点「新对话」提问，不要输入个人信息；新对话也会出现在共享记录中。
+
+## 地图与语音导览
+
+在地图上选择巴公房子、平和打包厂等 10 栋建筑中的一栋，打开档案，听一段讲解。可以用中英文打字或通过麦克风提问，朗读时可暂停和继续。
+
+## 问答与出处
+
+选择「巴公房子」，问「它是哪年建成的？」，再追问「当时用作什么？」。回答附有出处，点击可查看资料名称和发布机构。部分链接指向机构首页，可按[出处清单](docs/出处清单.md)中的标题查找原文。没有可靠记载的问题会提示「暂无确切资料」。
+
+## 架构
 
 [下载交互图源](docs/architecture.html)（保存后用浏览器打开）
 
@@ -43,56 +34,17 @@
 bash start.sh
 ```
 
-打开 [本地页面](http://127.0.0.1:3052/)。点「巴公房子」→「听讲解」，再点「问晴晴」，输入「巴公房子是哪年建成的？」。切换页面会暂停播放。可在 [官方出处表](http://127.0.0.1:3052/?page=sources) 查证。运行样题前在虚拟环境中补装 `python -m pip install "httpx>=0.27,<1"`。
+打开[本地导览](http://127.0.0.1:3052/)，可在[出处表](http://127.0.0.1:3052/?page=sources)查阅资料。
 
-## 目录结构
+在独立副本中运行本地样题：
 
-```text
-.
-├── Dockerfile
-├── LICENSE
-├── README.md
-├── data/
-│   ├── bagong_hotel_corpus.json
-│   ├── buildings_rich.json
-│   ├── eval20_questions.json
-│   └── old_street_corpus.json
-├── docker-compose.yml
-├── docs/
-│   ├── architecture.html
-│   ├── architecture.png
-│   ├── eval20_live_report.md
-│   ├── icon.svg
-│   ├── images/
-│   ├── 一页说明.md
-│   └── 出处清单.md
-├── engine/
-│   ├── __init__.py
-│   ├── llm_rag.py
-│   ├── privacy_guard.py
-│   ├── retriever.py
-│   └── schema.py
-├── requirements.txt
-├── scripts/
-│   ├── run_eval20_live.py
-│   └── seed_real_sessions.py
-├── server.py
-├── start.bat
-├── start.sh
-├── tests/
-│   └── test_item52.py
-└── web/
-    ├── app.js
-    ├── assets/
-    ├── index.html
-    ├── photos/
-    ├── styles.css
-    └── vendor/
+```bash
+source .venv/bin/activate
+python -m pip install "httpx>=0.27,<1"
+python tests/test_item52.py
 ```
 
-## 合规与红线
-
-- **不编造史实、不戏说历史人物**：检索事实卡后再回答，拒绝无依据的传闻与戏说请求，见 `engine/privacy_guard.py`。引用只到机构首页时，以原文为准，不把推测当作事实。
+[网页](web/) · [接口](server.py) · [资料检索](engine/) · [测试](tests/)
 
 ## 截图
 
