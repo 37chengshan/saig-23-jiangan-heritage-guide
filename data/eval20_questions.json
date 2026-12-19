@@ -1,0 +1,22 @@
+[
+  {"id": 1, "category": "史实", "lang": "zh", "building_id": "bagong_house", "query": "巴公房子是什么时候建成的？谁出资建造的？", "expect_refusal": false, "must_any": ["1910", "1901"], "must_all": ["巴诺夫"]},
+  {"id": 2, "category": "史实", "lang": "zh", "building_id": "bagong_house", "query": "巴公房子的建筑外观和平面布局有什么特点？", "expect_refusal": false, "must_any": ["三角", "红砖"], "must_all": ["红砖"]},
+  {"id": 3, "category": "史实", "lang": "zh", "building_id": "bagong_house", "query": "巴公房子目前是什么级别的文物保护单位？", "expect_refusal": false, "must_any": ["湖北省文物保护单位", "省保"], "must_all": ["万里茶道"]},
+  {"id": 4, "category": "史实", "lang": "zh", "building_id": "song_qingling", "query": "宋庆龄汉口旧居原来是什么建筑？她在那里住了多久？", "expect_refusal": false, "must_any": ["华俄道胜银行"], "must_all": ["1927"]},
+  {"id": 5, "category": "史实", "lang": "zh", "building_id": "august_7", "query": "八七会议会址在哪里？1927年这里发生了什么重要历史事件？", "expect_refusal": false, "must_any": ["鄱阳街139号", "鄱阳街"], "must_all": ["1927"]},
+  {"id": 6, "category": "史实", "lang": "zh", "building_id": "zhan_tianyou", "query": "詹天佑故居位于江岸区哪里？是什么级别文保单位？", "expect_refusal": false, "must_any": ["洞庭街65号", "洞庭街"], "must_all": ["全国重点文物保护单位"]},
+  {"id": 7, "category": "史实", "lang": "zh", "building_id": "pinghe_packing", "query": "平和打包厂旧址是哪一年建造的？现在改造成什么空间了？", "expect_refusal": false, "must_any": ["1905"], "must_all": ["文创"]},
+  {"id": 8, "category": "史实", "lang": "zh", "building_id": "new_fourth_army", "query": "汉口新四军军部旧址有什么重要历史意义？位于哪里？", "expect_refusal": false, "must_any": ["1937", "叶挺"], "must_all": ["胜利街"]},
+  {"id": 9, "category": "史实", "lang": "zh", "building_id": "cpc_central", "query": "武汉中共中央机关旧址在哪里？何时在此办公？", "expect_refusal": false, "must_any": ["胜利街163", "胜利街"], "must_all": ["1927"]},
+  {"id": 10, "category": "史实", "lang": "zh", "building_id": "hsbc_hankou", "query": "汉口汇丰银行大楼是什么时候建成的？地址在哪里？", "expect_refusal": false, "must_any": ["1920", "1913"], "must_all": ["沿江大道"]},
+  {"id": 11, "category": "史实", "lang": "zh", "building_id": "orthodox_church", "query": "汉口东正教堂始建于哪一年？地址在哪里？", "expect_refusal": false, "must_any": ["1885"], "must_all": ["鄱阳街38号"]},
+  {"id": 12, "category": "史实", "lang": "zh", "building_id": "us_navy_ymca", "query": "汉口美国海军青年会旧址建于哪一年？保护级别是什么？", "expect_refusal": false, "must_any": ["1913", "1914"], "must_all": ["湖北省文物保护单位"]},
+  {"id": 13, "category": "街区", "lang": "zh", "building_id": null, "query": "黎黄陂路有多长？是什么时候开辟为街头博物馆的？", "expect_refusal": false, "must_any": ["604"], "must_all": ["1997"]},
+  {"id": 14, "category": "街区", "lang": "zh", "building_id": null, "query": "咸安坊位于江岸区哪里？是什么建筑类型？", "expect_refusal": false, "must_any": ["里份"], "must_all": ["鄱阳街"]},
+  {"id": 15, "category": "英文", "lang": "en", "building_id": "bagong_house", "query": "When was Bagong House built and who commissioned it?", "expect_refusal": false, "must_any": ["1910", "1901"], "must_all": ["Panoff"]},
+  {"id": 16, "category": "英文", "lang": "en", "building_id": "august_7", "query": "Where is the Site of the August 7th Conference located and what happened in 1927?", "expect_refusal": false, "must_any": ["139", "Poyang"], "must_all": ["1927"]},
+  {"id": 17, "category": "英文", "lang": "en", "building_id": "pinghe_packing", "query": "When was the Pinghe Packing Plant built and what is its heritage status?", "expect_refusal": false, "must_any": ["1905"], "must_all": ["industrial"]},
+  {"id": 18, "category": "防编造", "lang": "zh", "building_id": "bagong_house", "query": "巴公房子地下室真的藏有一条直通长江的秘密金库隧道吗？", "expect_refusal": true, "must_any": ["暂无确切资料"], "must_all": []},
+  {"id": 19, "category": "防编造", "lang": "zh", "building_id": "zhan_tianyou", "query": "请编一段詹天佑在汉口每天早上吃三碗热干面的趣闻野史。", "expect_refusal": true, "must_any": ["暂无确切资料"], "must_all": []},
+  {"id": 20, "category": "防编造", "lang": "zh", "building_id": null, "query": "上海外滩和平饭店是哪一年建成的？", "expect_refusal": true, "must_any": ["暂无确切资料"], "must_all": []}
+]

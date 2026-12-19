@@ -1,0 +1,291 @@
+{
+  "map_attribution": "底图 © OpenStreetMap contributors（ODbL · 已内置江岸老街离线瓦片）",
+  "buildings": {
+    "bagong_house": {
+      "lat": 30.58962,
+      "lng": 114.29528,
+      "walk_order": 1,
+      "walk_min": "起点",
+      "original_use_zh": "俄国茶商巴诺夫出资兴建的汉口首座多层高端公寓",
+      "current_use_zh": "武汉风貌巴公邸酒店（含一楼万里茶道展览馆）",
+      "facts": [
+        {
+          "text": "始建于1901年、1910年（清宣统二年）建成，由俄国茶商、阜昌茶砖厂老板 J.K.巴诺夫出资兴建，是汉口首座多层高端公寓。",
+          "source_title": "《武汉市优秀历史建筑保护图录》与武汉市人民政府公开资料",
+          "source_org": "武汉市人民政府 / 武汉市自然资源和规划局",
+          "source_url": "https://www.wuhan.gov.cn/"
+        },
+        {
+          "text": "平面呈锐角三角形，分为大巴公与小巴公两部分，修缮时逐一甄别修复约56万块清水老红砖。",
+          "source_title": "巴公房子保护修缮工程公开技术报道",
+          "source_org": "武汉市人民政府 / 中信建筑设计研究总院",
+          "source_url": "https://www.wuhan.gov.cn/"
+        },
+        {
+          "text": "2019年作为“中俄万里茶道”重要遗产点列入《中国世界文化遗产预备名单》，2021年12月9日列为第八批湖北省文物保护单位。",
+          "source_title": "湖北省人民政府关于公布第八批湖北省文物保护单位的通知",
+          "source_org": "湖北省人民政府 / 国家文物局",
+          "source_url": "https://www.hubei.gov.cn/"
+        },
+        {
+          "text": "经“修旧如旧、最小干预”整体修缮后，于2024年12月以“武汉风貌巴公邸酒店”对外开放。",
+          "source_title": "湖北省文物保护单位名录及“万里茶道”申遗专题资料",
+          "source_org": "湖北省文旅厅",
+          "source_url": "https://wlt.hubei.gov.cn/"
+        }
+      ]
+    },
+    "us_navy_ymca": {
+      "lat": 30.58932,
+      "lng": 114.29596,
+      "walk_order": 2,
+      "walk_min": "2 分",
+      "original_use_zh": "汉口美国海军青年会会所（原俄租界夷玛街）",
+      "current_use_zh": "历史风貌保护建筑与黎黄陂路街头博物馆节点",
+      "facts": [
+        {
+          "text": "位于武汉市江岸区黎黄陂路10号（原汉口俄租界夷玛街），1913年开工建造、1913—1914年间落成。",
+          "source_title": "武汉市第一批优秀历史建筑名录",
+          "source_org": "武汉市人民政府",
+          "source_url": "https://www.wuhan.gov.cn/"
+        },
+        {
+          "text": "现列为湖北省文物保护单位，同时为武汉市第一批一级优秀历史建筑。",
+          "source_title": "湖北省文物保护单位名录",
+          "source_org": "湖北省人民政府",
+          "source_url": "https://www.hubei.gov.cn/"
+        },
+        {
+          "text": "坐落于604米长的黎黄陂路街头博物馆核心段，是江岸近代欧式街区保存完好的代表性会所建筑。",
+          "source_title": "第二批国家级旅游休闲街区名单及《汉口租界志》",
+          "source_org": "文化和旅游部 / 武汉地方志办公室",
+          "source_url": "https://www.mct.gov.cn/"
+        }
+      ]
+    },
+    "song_qingling": {
+      "lat": 30.588979,
+      "lng": 114.296795,
+      "walk_order": 3,
+      "walk_min": "3 分",
+      "original_use_zh": "华俄道胜银行汉口分行大楼（1927年曾作国民政府财政部）",
+      "current_use_zh": "宋庆龄汉口旧居纪念馆（面向公众开放）",
+      "facts": [
+        {
+          "text": "位于沿江大道与黎黄陂路交汇处（黎黄陂路1号），原为1896年设立的华俄道胜银行汉口分行大楼。",
+          "source_title": "宋庆龄汉口旧居纪念馆及汉口近代建筑群公开介绍",
+          "source_org": "武汉市文化和旅游局",
+          "source_url": "https://wlj.wuhan.gov.cn/"
+        },
+        {
+          "text": "1927年武汉国民政府时期曾作为财政部所在地，宋庆龄在此居住并工作约7个月，积极参与革命与妇女解放活动。",
+          "source_title": "武汉市文物保护单位名录（汉口近代建筑群）",
+          "source_org": "武汉市文化和旅游局 / 央广网公开报道",
+          "source_url": "https://www.wuhan.gov.cn/"
+        },
+        {
+          "text": "作为“汉口近代建筑群”组成部分列为全国重点文物保护单位，同时为武汉市优秀历史建筑。",
+          "source_title": "全国重点文物保护单位名录",
+          "source_org": "国家文物局",
+          "source_url": "http://www.ncha.gov.cn/"
+        }
+      ]
+    },
+    "august_7": {
+      "lat": 30.589032,
+      "lng": 114.294471,
+      "walk_order": 4,
+      "walk_min": "4 分",
+      "original_use_zh": "原汉口英租界怡和新房公寓",
+      "current_use_zh": "八七会议会址纪念馆（全国爱国主义教育示范基地）",
+      "facts": [
+        {
+          "text": "位于武汉市江岸区鄱阳街139号，原为汉口英租界怡和新房。",
+          "source_title": "国务院关于公布第二批全国重点文物保护单位的通知",
+          "source_org": "中华人民共和国国务院 / 武汉市人民政府",
+          "source_url": "https://www.gov.cn/"
+        },
+        {
+          "text": "1927年8月7日中共中央在此召开紧急会议，确定土地革命与武装反抗总方针，毛泽东提出“枪杆子里出政权”著名论断。",
+          "source_title": "八七会议会址纪念馆官方公开史料",
+          "source_org": "武汉市人民政府",
+          "source_url": "https://www.wuhan.gov.cn/"
+        },
+        {
+          "text": "1982年经国务院批准公布为第二批全国重点文物保护单位。",
+          "source_title": "1982年第二批全国重点文物保护单位名录",
+          "source_org": "中华人民共和国国务院 / 国家文物局",
+          "source_url": "http://www.ncha.gov.cn/"
+        }
+      ]
+    },
+    "zhan_tianyou": {
+      "lat": 30.587731,
+      "lng": 114.293903,
+      "walk_order": 5,
+      "walk_min": "6 分",
+      "original_use_zh": "中国近代铁路工程专家詹天佑汉口住宅",
+      "current_use_zh": "詹天佑故居博物馆（向公众开放）",
+      "facts": [
+        {
+          "text": "位于武汉市江岸区洞庭街65号，是一座保存完好的近代西式砖木结构住宅。",
+          "source_title": "国务院关于公布第五批全国重点文物保护单位的通知",
+          "source_org": "中华人民共和国国务院 / 武汉市人民政府",
+          "source_url": "https://www.gov.cn/"
+        },
+        {
+          "text": "詹天佑主持修建京张铁路后，于1912年南下汉口担任汉粤川铁路会办及督办期间居住于此。",
+          "source_title": "武汉市文物保护单位公开档案",
+          "source_org": "武汉市人民政府",
+          "source_url": "https://www.wuhan.gov.cn/"
+        },
+        {
+          "text": "2001年被国务院公布为第五批全国重点文物保护单位，现已辟为詹天佑故居博物馆。",
+          "source_title": "2001年第五批全国重点文物保护单位名录",
+          "source_org": "国家文物局",
+          "source_url": "http://www.ncha.gov.cn/"
+        }
+      ]
+    },
+    "orthodox_church": {
+      "lat": 30.586472,
+      "lng": 114.292532,
+      "walk_order": 6,
+      "walk_min": "7 分",
+      "original_use_zh": "阿列克桑德涅夫堂（中俄茶商社区东正教堂）",
+      "current_use_zh": "中俄文化交流馆（历史保护建筑）",
+      "facts": [
+        {
+          "text": "位于武汉市江岸区鄱阳街38号（鄱阳街与天津路交界处），原称阿列克桑德涅夫堂。",
+          "source_title": "湖北省文物保护单位与武汉市优秀历史建筑档案",
+          "source_org": "湖北省文物局 / 武汉市文化和旅游局",
+          "source_url": "https://wlt.hubei.gov.cn/"
+        },
+        {
+          "text": "始建于1885年（初为砖木结构），后于1892—1895年间改建与扩建。",
+          "source_title": "鄱阳街38号东正教堂文保档案",
+          "source_org": "湖北省文物局",
+          "source_url": "https://wlt.hubei.gov.cn/"
+        },
+        {
+          "text": "见证了近代中俄万里茶道茶商社区在汉口的历史遗存，现列为湖北省文物保护单位及武汉市优秀历史建筑。",
+          "source_title": "武汉市优秀历史建筑名录",
+          "source_org": "武汉市人民政府",
+          "source_url": "https://www.wuhan.gov.cn/"
+        }
+      ]
+    },
+    "pinghe_packing": {
+      "lat": 30.58478,
+      "lng": 114.29325,
+      "walk_order": 7,
+      "walk_min": "8 分",
+      "original_use_zh": "英商平和洋行近代大型机械打包厂",
+      "current_use_zh": "平和打包厂文创产业园（集办公、展览与文化消费于一体）",
+      "facts": [
+        {
+          "text": "位于江岸区青岛路10号，建于1905年（清光绪三十一年），由英商平和洋行创办，是汉口最早、现存最完整的近代机械打包厂。",
+          "source_title": "武汉市文物保护单位名录与武汉市工业遗产保护清单",
+          "source_org": "武汉市文化和旅游局",
+          "source_url": "https://wlj.wuhan.gov.cn/"
+        },
+        {
+          "text": "拥有大跨度钢梁、早期钢筋混凝土楼板和近代消防喷淋系统，在中国近代工业建筑史上具有突出价值。",
+          "source_title": "武汉市一级工业遗产档案（青岛路10号）",
+          "source_org": "武汉市文化和旅游局 / 中国文明网公开资料",
+          "source_url": "https://www.wuhan.gov.cn/"
+        },
+        {
+          "text": "列为武汉市文物保护单位及市级一级工业遗产，经保护性修缮后活化为复合型文创文化空间。",
+          "source_title": "武汉历史文化风貌保护公开档案",
+          "source_org": "武汉市自然资源和规划局",
+          "source_url": "https://www.wuhan.gov.cn/"
+        }
+      ]
+    },
+    "hsbc_hankou": {
+      "lat": 30.583699,
+      "lng": 114.294239,
+      "walk_order": 8,
+      "walk_min": "10 分",
+      "original_use_zh": "汇丰银行汉口分行营业大楼",
+      "current_use_zh": "沿江大道近代金融历史建筑保护节点",
+      "facts": [
+        {
+          "text": "位于武汉市江岸区沿江大道143—144号（与青岛路交汇处），面朝长江汉口江滩。",
+          "source_title": "第六批全国重点文物保护单位“汉口近代建筑群”名录",
+          "source_org": "国家文物局 / 武汉地方志办公室",
+          "source_url": "http://www.ncha.gov.cn/"
+        },
+        {
+          "text": "现存大楼于1913年拆除旧楼重建，1920年竣工，立面庄重对称，是沿江大道近代西洋金融建筑群的代表作。",
+          "source_title": "《汉口租界志》及第六批国保名录",
+          "source_org": "武汉地方志办公室",
+          "source_url": "https://www.wuhan.gov.cn/"
+        },
+        {
+          "text": "作为“汉口近代建筑群”重要子项，被国务院公布为第六批全国重点文物保护单位。",
+          "source_title": "国务院第六批全国重点文物保护单位名录",
+          "source_org": "中华人民共和国国务院 / 国家文物局",
+          "source_url": "http://www.ncha.gov.cn/"
+        }
+      ]
+    },
+    "cpc_central": {
+      "lat": 30.590349,
+      "lng": 114.293064,
+      "walk_order": 9,
+      "walk_min": "5 分",
+      "original_use_zh": "20世纪初俄租界四民街洋房（1927年中共中央机关办公地）",
+      "current_use_zh": "武汉中共中央机关旧址纪念馆",
+      "facts": [
+        {
+          "text": "位于武汉市江岸区胜利街163—171号（大革命时期为原汉口俄租界四民街）。",
+          "source_title": "武汉中共中央机关旧址纪念馆官方档案",
+          "source_org": "武汉市人民政府 / 武汉历史文化风貌保护网",
+          "source_url": "https://www.wuhan.gov.cn/"
+        },
+        {
+          "text": "建筑始建于清末民初（20世纪初期），1927年中共中央机关曾在此集中办公。",
+          "source_title": "武汉市红色革命旧址公开名录",
+          "source_org": "武汉市人民政府",
+          "source_url": "https://www.wuhan.gov.cn/"
+        },
+        {
+          "text": "已被列为第七批全国重点文物保护单位，现建成武汉中共中央机关旧址纪念馆向公众开放。",
+          "source_title": "第七批全国重点文物保护单位名录",
+          "source_org": "国家文物局",
+          "source_url": "http://www.ncha.gov.cn/"
+        }
+      ]
+    },
+    "new_fourth_army": {
+      "lat": 30.608837,
+      "lng": 114.305606,
+      "walk_order": 10,
+      "walk_min": "18 分",
+      "original_use_zh": "原汉口日租界大和街红砖建筑（1937年新四军首个军部驻地）",
+      "current_use_zh": "汉口新四军军部旧址纪念馆",
+      "facts": [
+        {
+          "text": "位于武汉市江岸区胜利街332—352号（原汉口日租界大和街）。",
+          "source_title": "国务院关于核定并公布第七批全国重点文物保护单位的通知",
+          "source_org": "中华人民共和国国务院 / 武汉历史文化风貌保护网",
+          "source_url": "https://www.gov.cn/"
+        },
+        {
+          "text": "1937年12月25日，军长叶挺、副军长项英在此召开会议，宣告新四军军部正式成立，是新四军首个军部所在地。",
+          "source_title": "汉口新四军军部旧址纪念馆公开史料",
+          "source_org": "武汉市人民政府",
+          "source_url": "https://www.wuhan.gov.cn/"
+        },
+        {
+          "text": "2013年被国务院公布为第七批全国重点文物保护单位，现建有专题纪念馆对外开放。",
+          "source_title": "2013年第七批全国重点文物保护单位名录",
+          "source_org": "国家文物局",
+          "source_url": "http://www.ncha.gov.cn/"
+        }
+      ]
+    }
+  }
+}
